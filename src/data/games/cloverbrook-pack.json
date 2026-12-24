@@ -1,0 +1,182 @@
+{
+  "slug": "cloverbrook-pack",
+  "appId": 202603,
+  "title": "Cloverbrook Pack",
+  "subtitle": "Cozy HD-2D Dog Rescue",
+  "tagline": "Befriend lost dogs across seven cozy biomes, bake homemade treats, crack open anvil geodes, and restore a warm pixel-lit valley.",
+  "playUrl": "https://pgsimpso.github.io/cloverbrook-pack/",
+  "embedAllowed": true,
+  "developer": "North Pole Dev Co.",
+  "publisher": "North Pole Dev Co.",
+  "releaseDate": "Dec 23, 2026",
+  "originalPrice": 29.99,
+  "discountPercent": 100,
+  "installSizeMB": 142,
+  "accentColor": "#f4b942",
+  "genres": ["Adventure", "Life Sim", "Cozy", "Indie"],
+  "tags": [
+    "Cozy",
+    "Dogs",
+    "HD-2D",
+    "Life Sim",
+    "Exploration",
+    "Crafting",
+    "Pixel Art",
+    "Story Rich"
+  ],
+  "features": [
+    "8 Rescuable Dogs With Unique Personalities",
+    "7 Connected Biomes & Seasonal Festivals",
+    "Full Gamepad, Keyboard & Touch Support",
+    "Anvil Geode Appraisal & Museum Restoration",
+    "Starlight Eve (Winter Day 24) Instant Start Toggle"
+  ],
+  "reviewSummary": "Overwhelmingly Positive",
+  "reviewCount": 1420,
+  "positivePercent": 99,
+  "shortDescription": "Explore Cloverbrook Valley in lush HD-2D diorama lighting. Meet Bramble the hound, rescue seven stray pups across meadows, creeks, and pine ridges, bake treats in your porch oven, repair Suspicion Bridge, and celebrate Starlight Eve with your pack.",
+  "aboutSections": [
+    {
+      "heading": "Every Stray Deserves a Warm Porch",
+      "body": "Step out of your Cloverbrook cottage into a handcrafted HD-2D valley brimming with soft bloom, drifting leaves, and friendly neighbors. Track lost dogs by scent, toss warm apple-oat biscuits, play fetch, and build up your Homestead Pack.",
+      "bullets": [
+        "Rescue and bond with 8 distinct dogs—from Bramble and Maple to Biscuit, Mochi, and Barnaby—each following in a cheerful pack formation.",
+        "Bake treat recipes, skim smooth stones across the creek, gather valley herbs, and repair landmarks like Suspicion Bridge.",
+        "Crack mystery geodes on the Restoration Hall anvil with a skippable reveal (and 3-crack duplicate pity) to fill the valley museum.",
+        "Start fresh anytime or toggle 'Start on Starlight Eve (Winter Day 24)' right from the welcome screen for instant snowy festival magic."
+      ]
+    },
+    {
+      "heading": "Made for Cozy Couch & Handheld Play",
+      "body": "Cloverbrook Pack pairs crisp 16-pixels-per-unit sprites with real-time Three.js shadows, dynamic seasons, and a gentle procedural soundtrack.",
+      "bullets": [
+        "Seamless auto-prompts for Keyboard & Mouse, Xbox / PlayStation / Switch controllers, and mobile touch controls.",
+        "Built-in High / Performance graphics toggle so laptops and older GPUs glide effortlessly.",
+        "Heart events, seasonal festivals, secret trail notes, and cozy porch stargazing."
+      ]
+    }
+  ],
+  "systemRequirements": {
+    "minimum": {
+      "os": "Modern Browser with WebGL 2",
+      "processor": "Enough patience to wait for Bramble to sniff a bush",
+      "memory": "4 GB RAM",
+      "graphics": "WebGL 2 GPU (Performance Mode built into Options)",
+      "storage": "142 MB (zero download in browser)",
+      "additionalNotes": "Keep spare apple-oat treats in your satchel at all times."
+    },
+    "recommended": {
+      "os": "Windows 11 / macOS / Linux + Controller or Mouse & Keyboard",
+      "processor": "Multi-core CPU for peak tail-wagging physics",
+      "memory": "8 GB RAM",
+      "graphics": "Dedicated GPU for full HD-2D tilt-shift & bloom",
+      "storage": "142 MB + localStorage for your growing pack",
+      "additionalNotes": "Recommended: start on Starlight Eve with a warm beverage."
+    }
+  },
+  "reviews": [
+    {
+      "id": "cb-rev-1",
+      "author": "TheSquire_Option3",
+      "avatarInitials": "TS",
+      "avatarColor": "#4f8f5b",
+      "hoursOnRecord": "48.4 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Option 3 (more formal): Dear Companions, I write to formally endorse this canine-acquisition simulation. Simple, honest, and direct.\n\nPacked a vintage tin lunchbox with bland chicken, found a 15-human Red Delicious apple chart, and walked all eight dogs before my Sunday shift.",
+      "helpfulCount": 219,
+      "funnyCount": 88
+    },
+    {
+      "id": "cb-rev-2",
+      "author": "HexCrafter_Wool",
+      "avatarInitials": "HC",
+      "avatarColor": "#8b5a2b",
+      "hoursOnRecord": "26.1 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Cracked open geodes on the Restoration Hall anvil and pulled a Suspiciously Clear Mirror and a Mummified Lizard ('The most enemy-est!'). Also: thank you for not poisoning the cookies this year. (You are welcome.)",
+      "helpfulCount": 173,
+      "funnyCount": 61
+    },
+    {
+      "id": "cb-rev-3",
+      "author": "TheStrategist_RGB",
+      "avatarInitials": "SR",
+      "avatarColor": "#c97a40",
+      "hoursOnRecord": "72.0 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "I keep receipts on everyone—including which dog ate my Golden Coffee Crisp and Carabao mangoes. Repaired Suspicion Bridge with zero weak ankles, baked Nutella star bread, and celebrated Starlight Eve. Certified Noice.",
+      "helpfulCount": 284,
+      "funnyCount": 62
+    },
+    {
+      "id": "cb-rev-4",
+      "author": "TheTinker_NoIndiana",
+      "avatarInitials": "TT",
+      "avatarColor": "#355c7d",
+      "hoursOnRecord": "33.7 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Gifted an Industrial-Strength Book Light hoping it would mildly annoy my arch-nemesis—instead we are now on the verge of being friends. Quick dog walk, BRB!",
+      "helpfulCount": 192,
+      "funnyCount": 74
+    }
+  ],
+  "patchNotes": [
+    {
+      "id": "cb-patch-1",
+      "version": "v1.1.0",
+      "date": "Dec 23, 2026",
+      "badge": "STARLIGHT EVE UPDATE",
+      "title": "Anvil Crack Reveal, Starlight Eve Start & Performance Mode",
+      "summary": "Added a skippable Anvil Crack Reveal with duplicate pity, Starlight Eve quick-start toggle, hover audio polish, and a Performance graphics tier.",
+      "highlights": [
+        "Added 'Start on Starlight Eve (Winter Day 24)' toggle in the welcome screen and Options reset.",
+        "Upgraded mystery geode appraisals with a 1.5s Anvil Crack Reveal and 3-crack duplicate protection.",
+        "Added High / Performance graphics quality toggle in Options and iframe-safe gamepad polling."
+      ]
+    }
+  ],
+  "activityEntries": [
+    {
+      "id": "cb-act-1",
+      "date": "Dec 23, 2026",
+      "author": "North Pole Dev Co.",
+      "type": "release",
+      "title": "Cloverbrook Pack joins the 2026 Winter Sale",
+      "detail": "Try the new Starlight Eve toggle from the welcome card to jump straight into snowy Winter Day 24 festivities!"
+    }
+  ],
+  "controls": [
+    { "input": "W A S D", "action": "Walk (Shift = Crouch / Sneak)" },
+    { "input": "E / A", "action": "Interact / Talk / Inspect" },
+    { "input": "R / X", "action": "Pet Nearest Dog" },
+    { "input": "T / L3", "action": "Toss Treat" },
+    { "input": "Q / LB", "action": "Whistle Pack" },
+    { "input": "F / RB", "action": "Scent Track" },
+    { "input": "G / R3", "action": "Throw Fetch" },
+    { "input": "J / M / Tab", "action": "Open Pack Binder / Map" }
+  ],
+  "logoPosition": "bottom-left",
+  "featuredOrder": 2,
+  "assets": {
+    "hero": "games/cloverbrook-pack/hero.png",
+    "logo": "games/cloverbrook-pack/logo.png",
+    "libraryCapsule": "games/cloverbrook-pack/library-capsule.png",
+    "header": "games/cloverbrook-pack/header.png",
+    "mainCapsule": "games/cloverbrook-pack/main-capsule.png",
+    "smallCapsule": "games/cloverbrook-pack/small-capsule.png",
+    "icon": "games/cloverbrook-pack/icon.png",
+    "trailer": "games/cloverbrook-pack/trailer.mp4",
+    "trailerPoster": "games/cloverbrook-pack/trailer-poster.jpg",
+    "screenshots": [
+      "games/cloverbrook-pack/screenshots/01.png",
+      "games/cloverbrook-pack/screenshots/02.png",
+      "games/cloverbrook-pack/screenshots/03.png",
+      "games/cloverbrook-pack/screenshots/04.png",
+      "games/cloverbrook-pack/screenshots/05.png"
+    ]
+  }
+}

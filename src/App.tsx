@@ -1,0 +1,323 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import { AchievementToast } from './components/AchievementToast';
+import { GameLaunchOverlay } from './components/GameLaunchOverlay';
+import { GiftAntivirusModal } from './components/GiftAntivirusModal';
+import { HolidayWrappedModal } from './components/HolidayWrappedModal';
+import { LibraryView } from './components/LibraryView';
+import { SteamBottomBar } from './components/SteamBottomBar';
+import { SteamTopBar } from './components/SteamTopBar';
+import { StoreGamePage } from './components/StoreGamePage';
+import { WinterSaleStorefront } from './components/WinterSaleStorefront';
+import { WinterSnowfall } from './components/WinterSnowfall';
+import { allGames, getGameBySlug } from './data/gamesLoader';
+import { useCrossGameAchievements } from './hooks/useCrossGameAchievements';
+import { useSteamState } from './hooks/useSteamState';
+import type { ActiveRoute } from './types/steam';
+
+function parseHashRoute(): ActiveRoute {
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  const parts = hash.split('/').filter(Boolean);
+  if (parts[0] === 'store' && parts[1]) {
+    return { view: 'store-game', slug: decodeURIComponent(parts[1]) };
+  }
+  if (parts[0] === 'library' && parts[1]) {
+    return { view: 'library-game', slug: decodeURIComponent(parts[1]) };
+  }
+  if (parts[0] === 'library') {
+    return { view: 'library-home' };
+  }
+  return { view: 'store-home' };
+}
+
+function routeToHash(route: ActiveRoute): string {
+  switch (route.view) {
+    case 'store-home':
+      return '#/store';
+    case 'store-game':
+      return `#/store/${encodeURIComponent(route.slug)}`;
+    case 'library-home':
+      return '#/library';
+    case 'library-game':
+      return `#/library/${encodeURIComponent(route.slug)}`;
+  }
+}
+
+function routesEqual(a: ActiveRoute, b: ActiveRoute): boolean {
+  if (a.view !== b.view) return false;
+  if ('slug' in a && 'slug' in b) return a.slug === b.slug;
+  return true;
+}
+
+interface NavHistoryState {
+  entries: ActiveRoute[];
+  index: number;
+}
+
+export const App: React.FC = () => {
+  const [navState, setNavState] = useState<NavHistoryState>(() => ({
+    entries: [parseHashRoute()],
+    index: 0,
+  }));
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [bundleModalOpen, setBundleModalOpen] = useState(false);
+  const [wrappedModalOpen, setWrappedModalOpen] = useState(false);
+
+  const storeHomeScrollRef = useRef<HTMLDivElement>(null);
+  const storeGameScrollRef = useRef<HTMLDivElement>(null);
+
+  const route = navState.entries[navState.index] ?? { view: 'store-home' };
+
+  const {
+    state,
+    activeDownload,
+    downloadQueue,
+    runningSlug,
+    toastMessage,
+    claimGame,
+    claimAllGames,
+    latchAchievements,
+    startInstall,
+    uninstallGame,
+    toggleFavorite,
+    launchGame,
+    stopGame,
+    setProfileName,
+    toggleSnow,
+    resetProgress,
+  } = useSteamState(allGames);
+
+  // Sync URL hash with current route
+  useEffect(() => {
+    const targetHash = routeToHash(route);
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', `${window.location.search}${targetHash}`);
+    }
+  }, [route]);
+
+  // Handle manual browser hash changes
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHashRoute();
+      setNavState((prev) => {
+        const current = prev.entries[prev.index];
+        if (current && routesEqual(current, parsed)) return prev;
+        const sliced = prev.entries.slice(0, prev.index + 1);
+        const entries = [...sliced, parsed];
+        return { entries, index: entries.length - 1 };
+      });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Reset inner scroll containers when route changes
+  useEffect(() => {
+    if (route.view === 'store-home' && storeHomeScrollRef.current) {
+      storeHomeScrollRef.current.scrollTop = 0;
+    } else if (route.view === 'store-game' && storeGameScrollRef.current) {
+      storeGameScrollRef.current.scrollTop = 0;
+    }
+  }, [route]);
+
+  const navigate = useCallback((next: ActiveRoute) => {
+    setNavState((prev) => {
+      const current = prev.entries[prev.index];
+      if (current && routesEqual(current, next)) return prev;
+      const sliced = prev.entries.slice(0, prev.index + 1);
+      const entries = [...sliced, next];
+      return { entries, index: entries.length - 1 };
+    });
+    if (next.view === 'store-home' && storeHomeScrollRef.current) {
+      storeHomeScrollRef.current.scrollTop = 0;
+    } else if (next.view === 'store-game' && storeGameScrollRef.current) {
+      storeGameScrollRef.current.scrollTop = 0;
+    }
+  }, []);
+
+  const goBack = useCallback(() => {
+    setNavState((prev) => ({
+      ...prev,
+      index: Math.max(0, prev.index - 1),
+    }));
+  }, []);
+
+  const goForward = useCallback(() => {
+    setNavState((prev) => ({
+      ...prev,
+      index: Math.min(prev.entries.length - 1, prev.index + 1),
+    }));
+  }, []);
+
+  const runningGame = useMemo(
+    () => (runningSlug ? getGameBySlug(runningSlug) ?? null : null),
+    [runningSlug],
+  );
+
+  const { activeToast, dismissToast, enqueueUnlockedIds } =
+    useCrossGameAchievements({
+      state,
+      totalGames: allGames.length,
+      isGameRunning: Boolean(runningGame),
+      latchAchievements,
+    });
+
+  const handleRequestClaimBundle = useCallback(() => {
+    if (state.claimedSlugs.length >= allGames.length && allGames.length > 0) {
+      claimAllGames();
+      return;
+    }
+    setBundleModalOpen(true);
+  }, [state.claimedSlugs.length, claimAllGames]);
+
+  const handleCompleteBundleClaim = useCallback(() => {
+    setBundleModalOpen(false);
+    claimAllGames();
+    const newly = latchAchievements(['unwrapped-gift']);
+    if (newly.length > 0) {
+      enqueueUnlockedIds(newly);
+    }
+  }, [claimAllGames, latchAchievements, enqueueUnlockedIds]);
+
+  const activeStoreGame =
+    route.view === 'store-game' ? getGameBySlug(route.slug) : undefined;
+
+  const isLibraryView = route.view === 'library-home' || route.view === 'library-game';
+
+  return (
+    <div className="h-screen flex flex-col bg-[#171a21] text-[#c7d5e0] overflow-hidden">
+      {/* Gentle Winter Snowfall across Launcher views (paused while in-game) */}
+      <WinterSnowfall enabled={state.snowEnabled && !runningGame} />
+
+      <SteamTopBar
+        route={route}
+        canGoBack={navState.index > 0}
+        canGoForward={navState.index < navState.entries.length - 1}
+        onBack={goBack}
+        onForward={goForward}
+        onNavigate={navigate}
+        profileName={state.profileName}
+        onChangeProfileName={setProfileName}
+        claimedCount={state.claimedSlugs.length}
+        totalCount={allGames.length}
+        snowEnabled={state.snowEnabled}
+        onToggleSnow={toggleSnow}
+        onClaimAll={handleRequestClaimBundle}
+        onResetProgress={resetProgress}
+        onOpenMobileSidebar={
+          isLibraryView ? () => setMobileSidebarOpen(true) : undefined
+        }
+      />
+
+      {/* Main Scrollable Viewport */}
+      <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+        {route.view === 'store-home' && (
+          <div ref={storeHomeScrollRef} className="flex-1 overflow-y-auto">
+            <WinterSaleStorefront
+              games={allGames}
+              claimedSlugs={state.claimedSlugs}
+              profileName={state.profileName}
+              onNavigate={navigate}
+              onClaimGame={claimGame}
+              onClaimAll={handleRequestClaimBundle}
+            />
+          </div>
+        )}
+
+        {route.view === 'store-game' && (
+          <div ref={storeGameScrollRef} className="flex-1 overflow-y-auto">
+            {activeStoreGame ? (
+              <StoreGamePage
+                key={activeStoreGame.slug}
+                game={activeStoreGame}
+                isClaimed={state.claimedSlugs.includes(activeStoreGame.slug)}
+                paused={Boolean(runningGame)}
+                onNavigate={navigate}
+                onClaimGame={claimGame}
+              />
+            ) : (
+              <div className="p-12 text-center text-sm text-[#8f98a0]">
+                Game not found.{' '}
+                <button
+                  type="button"
+                  onClick={() => navigate({ view: 'store-home' })}
+                  className="text-[#66c0f4] hover:underline ml-1 cursor-pointer"
+                >
+                  Return to Winter Sale
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {(route.view === 'library-home' || route.view === 'library-game') && (
+          <LibraryView
+            allGames={allGames}
+            state={state}
+            route={route}
+            activeDownload={activeDownload}
+            downloadQueue={downloadQueue}
+            runningSlug={runningSlug}
+            mobileSidebarOpen={mobileSidebarOpen}
+            onCloseMobileSidebar={() => setMobileSidebarOpen(false)}
+            onNavigate={navigate}
+            onStartInstall={startInstall}
+            onUninstall={uninstallGame}
+            onToggleFavorite={toggleFavorite}
+            onLaunchGame={launchGame}
+            onStopGame={stopGame}
+            onClaimAll={handleRequestClaimBundle}
+            onOpenWrapped={() => setWrappedModalOpen(true)}
+          />
+        )}
+      </div>
+
+      <SteamBottomBar
+        activeDownload={activeDownload}
+        queuedCount={downloadQueue.length}
+        runningGame={runningGame}
+        installedCount={state.installedSlugs.length}
+        claimedCount={state.claimedSlugs.length}
+        onNavigate={navigate}
+      />
+
+      {/* Fullscreen In-App Game Overlay */}
+      {runningGame && (
+        <GameLaunchOverlay game={runningGame} onExit={stopGame} />
+      )}
+
+      {/* Playful Antivirus Gift-Claim Modal */}
+      <GiftAntivirusModal
+        open={bundleModalOpen}
+        totalGames={allGames.length}
+        profileName={state.profileName}
+        onCancel={() => setBundleModalOpen(false)}
+        onCompleteClaim={handleCompleteBundleClaim}
+      />
+
+      {/* 2026 Holiday Wrapped Modal */}
+      <HolidayWrappedModal
+        open={wrappedModalOpen}
+        state={state}
+        totalGames={allGames.length}
+        onClose={() => setWrappedModalOpen(false)}
+      />
+
+      {/* Live Cross-Game Achievement Toast (z-[60] floats above GameLaunchOverlay) */}
+      <AchievementToast achievement={activeToast} onDismiss={dismissToast} />
+
+      {/* Subtle Bottom-Right Steam Notification Toast */}
+      {toastMessage && (
+        <div
+          role="status"
+          className="fixed bottom-12 right-4 z-50 max-w-sm bg-[#232b36] border border-[#4c6b22] shadow-[0_8px_24px_rgba(0,0,0,0.65)] rounded-sm px-4 py-3 flex items-center gap-2.5 text-xs text-white"
+        >
+          <CheckCircle2 className="w-4 h-4 text-[#beee11] shrink-0" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;

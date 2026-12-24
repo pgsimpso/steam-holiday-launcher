@@ -1,0 +1,181 @@
+{
+  "slug": "smush-island",
+  "appId": 202604,
+  "title": "Smush Island",
+  "subtitle": "Cozy Needle-Felted Dog Life Sim",
+  "tagline": "Move to a handcrafted needle-felted island full of squishy-faced dog villagers, museum fossil digs, gacha capsules, and island flights.",
+  "playUrl": "https://pgsimpso.github.io/smush-island/",
+  "embedAllowed": true,
+  "developer": "North Pole Dev Co.",
+  "publisher": "North Pole Dev Co.",
+  "releaseDate": "Dec 23, 2026",
+  "originalPrice": 34.99,
+  "discountPercent": 100,
+  "installSizeMB": 186,
+  "accentColor": "#f4a261",
+  "genres": ["Life Sim", "Cozy", "Sandbox", "Indie"],
+  "tags": [
+    "Cozy",
+    "Life Sim",
+    "Pugs",
+    "Needle-Felted",
+    "3D",
+    "Decorating",
+    "Fishing",
+    "Collecting"
+  ],
+  "features": [
+    "Needle-Felted 3D World & Squishy Dog Villagers",
+    "Fishing, Bug Catching, Fossil Digging & Gardening",
+    "Home Decoration, Terraforming & Stitch Studio",
+    "Smush Mart Daily Gacha With Spin #5 Gold Pity",
+    "Winter Gift Exchange & Island Flight Codes"
+  ],
+  "reviewSummary": "Overwhelmingly Positive",
+  "reviewCount": 2104,
+  "positivePercent": 99,
+  "shortDescription": "Welcome to Smush Island—a tactile 3D paradise crafted out of soft needle-felted wool and knit textures. Choose your favorite squishy-faced breed, fish and catch critters for the museum, spin the Smush Mart capsule machine, terraform cliffs, and decorate your cozy cottage.",
+  "aboutSections": [
+    {
+      "heading": "Wool, Whiskers & Zero Mortgages Forever",
+      "body": "Every tree, shoreline, and villager on Smush Island looks like it was lovingly needle-felted by hand. Catch Pug Fish and Teacup Bumble Pugs, donate relics to the Brussels Griffon curator, and turn your starter tent into a cozy expanded home.",
+      "bullets": [
+        "Play as 10 squishy-faced breeds—Pug, French Bulldog, Boston Terrier, Shih Tzu, Boxer, Pekingese, and more.",
+        "Fish, net bugs, chop wood, dig glowing fossil spots, hybridize flowers, and sculpt cliffs with the Terraformer.",
+        "Visit Smush Mart for daily rotating stock and 5 daily Gacha Capsule spins—with 3x unowned weighting and a guaranteed Gold Capsule on spin #5.",
+        "Design custom pixel knitwear in Stitch Studio, swap Dream & Flight Codes, and celebrate the Winter Gift Exchange through January 5."
+      ]
+    },
+    {
+      "heading": "Tuned for Smooth Laptop & Desktop Play",
+      "body": "Built with Three.js, Tone.js procedural hourly music, and selectable graphics tiers (High, Balanced, Eco) so every cozy afternoon runs silky-smooth.",
+      "bullets": [
+        "Full Keyboard & Mouse, Xbox/PlayStation/Switch Gamepad, and quick Radial Tool/Emote wheels.",
+        "Real-time day/night clock with weather transitions and cozy indoor lighting presets.",
+        "Zero external dependencies needed to relax—everything saves right in your browser."
+      ]
+    }
+  ],
+  "systemRequirements": {
+    "minimum": {
+      "os": "Modern Browser with WebGL 2",
+      "processor": "Capable of appreciating a tiny pug waddle",
+      "memory": "4 GB RAM",
+      "graphics": "WebGL 2 GPU (Eco & Balanced tiers built in)",
+      "storage": "186 MB (runs live in browser)",
+      "additionalNotes": "A random Travel Mist-Wand washed onto the beach—everything feels Hhhhhaaaaazzzzzzyyyyy like VR right now. (Do not blame her little legs if she misses a butterfly.)"
+    },
+    "recommended": {
+      "os": "Windows 11 / macOS / Linux + Gamepad or Mouse & Keyboard",
+      "processor": "Multi-core CPU",
+      "memory": "8 GB RAM",
+      "graphics": "Dedicated GPU for ambient occlusion & felt normals",
+      "storage": "186 MB + localStorage for your island save",
+      "additionalNotes": "Save bells for your 5th daily Gacha spin—golden capsule guaranteed!"
+    }
+  },
+  "reviews": [
+    {
+      "id": "si-rev-1",
+      "author": "HexCrafter_Wool",
+      "avatarInitials": "HC",
+      "avatarColor": "#d97757",
+      "hoursOnRecord": "84.5 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Finally, a game about poking wool that doesn't require me to stab a voodoo doll's gaming fingers. Hit spin #5 on the Smush Mart gacha, heard a crisp 'Noice!', and got a golden capsule pop—instant dopamine.",
+      "helpfulCount": 340,
+      "funnyCount": 74
+    },
+    {
+      "id": "si-rev-2",
+      "author": "TheStrategist_RGB",
+      "avatarInitials": "SR",
+      "avatarColor": "#2a9d8f",
+      "hoursOnRecord": "51.2 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "The graphics are unreal! Took a 1-click Tabletop Snapshot on the plaza and ran it on my blinding RGB PC—when someone asked me to turn the brightness down I told them: Stop trying to dim my light!!\n\nFound Contraband Tim Tams and a Golden Coffee Crisp in the Winter Gift Exchange. Best receipts of the year.",
+      "helpfulCount": 265,
+      "funnyCount": 91
+    },
+    {
+      "id": "si-rev-3",
+      "author": "TheTinker_NoIndiana",
+      "avatarInitials": "TT",
+      "avatarColor": "#7f2d38",
+      "hoursOnRecord": "39.0 hrs",
+      "recommended": false,
+      "datePosted": "December 23, 2026",
+      "body": "Sure, it's good—but it's no Wet Girl. Look, it's cheaper, Praise the Flying Pig-Dog, and I respect the pile of backup boomerangs and fridge magnets, but chewing is overrated when you're sipping blended orange chicken like protein-infused honey.",
+      "helpfulCount": 162,
+      "funnyCount": 148
+    },
+    {
+      "id": "si-rev-4",
+      "author": "TheSquire_Option3",
+      "avatarInitials": "TS",
+      "avatarColor": "#b5838d",
+      "hoursOnRecord": "27.4 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "She has little legs and it's not her fault! Tried the Forbidden Teal Soda (Baja Blast) item for the first time—always sounds like a good idea until you try it. Wrong.",
+      "helpfulCount": 144,
+      "funnyCount": 67
+    }
+  ],
+  "patchNotes": [
+    {
+      "id": "si-patch-1",
+      "version": "v1.2.0",
+      "date": "Dec 23, 2026",
+      "badge": "WINTER GIFT EXCHANGE",
+      "title": "Capsule Reveal, Extended Winter Gift Exchange & Eco Quality Tier",
+      "summary": "Added the unified skippable Felt Capsule Reveal with spin #5 Gold Pity, extended Winter Gift Exchange dates through Jan 5, and optimized asset/GPU budgets.",
+      "highlights": [
+        "Winter Gift Exchange now runs through January 5 (with New Year's Countdown Dec 30–31).",
+        "Smush Mart Gacha tracks daily spins (X/5), weights unowned furniture 3x higher, and guarantees a Golden Capsule on spin #5.",
+        "Added High / Balanced / Eco graphics quality presets and deduplicated 24 MB of villager GLBs for faster loads."
+      ]
+    }
+  ],
+  "activityEntries": [
+    {
+      "id": "si-act-1",
+      "date": "Dec 23, 2026",
+      "author": "North Pole Dev Co.",
+      "type": "release",
+      "title": "Smush Island touches down in the 2026 Winter Sale",
+      "detail": "Pick your favorite smush-faced breed, unlock the Winter Gift Exchange rewards, and spin for a Golden Capsule."
+    }
+  ],
+  "controls": [
+    { "input": "W A S D", "action": "Move (Shift = Sprint, Ctrl = Creep)" },
+    { "input": "Space / E", "action": "Use Tool / Interact" },
+    { "input": "X / Q", "action": "Tool Ring / Emotes Wheel" },
+    { "input": "1 - 5", "action": "Quick-Equip Tools" },
+    { "input": "Tab / P", "action": "Open Nook-Style Phone" },
+    { "input": "I / M / T", "action": "Bag / Critterpedia / Pug Miles" },
+    { "input": "R / Esc", "action": "Rotate Placement / Back" }
+  ],
+  "logoPosition": "bottom-left",
+  "featuredOrder": 3,
+  "assets": {
+    "hero": "games/smush-island/hero.png",
+    "logo": "games/smush-island/logo.png",
+    "libraryCapsule": "games/smush-island/library-capsule.png",
+    "header": "games/smush-island/header.png",
+    "mainCapsule": "games/smush-island/main-capsule.png",
+    "smallCapsule": "games/smush-island/small-capsule.png",
+    "icon": "games/smush-island/icon.png",
+    "trailer": "games/smush-island/trailer.mp4",
+    "trailerPoster": "games/smush-island/trailer-poster.jpg",
+    "screenshots": [
+      "games/smush-island/screenshots/01.png",
+      "games/smush-island/screenshots/02.png",
+      "games/smush-island/screenshots/03.png",
+      "games/smush-island/screenshots/04.png",
+      "games/smush-island/screenshots/05.png"
+    ]
+  }
+}

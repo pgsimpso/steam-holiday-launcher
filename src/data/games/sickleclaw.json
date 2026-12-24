@@ -1,0 +1,179 @@
+{
+  "slug": "sickleclaw",
+  "appId": 202605,
+  "title": "Sickleclaw",
+  "subtitle": "Prehistoric Horde Survival",
+  "tagline": "One raptor. The whole jungle wants it dead. The feeling is mutual. Carve through five Cretaceous acts in a WebGL2 bullet-heaven.",
+  "playUrl": "https://pgsimpso.github.io/sickleclaw/",
+  "embedAllowed": true,
+  "developer": "North Pole Dev Co.",
+  "publisher": "North Pole Dev Co.",
+  "releaseDate": "Dec 23, 2026",
+  "originalPrice": 14.99,
+  "discountPercent": 100,
+  "installSizeMB": 68,
+  "accentColor": "#e04836",
+  "genres": ["Action", "Roguelite", "Bullet Heaven", "Survival"],
+  "tags": [
+    "Bullet Heaven",
+    "Dinosaurs",
+    "Roguelite",
+    "Horde Survival",
+    "Action",
+    "WebGL2",
+    "Fast-Paced",
+    "Boss Rush"
+  ],
+  "features": [
+    "5 Escalating Prehistoric Acts & Bosses",
+    "14 Weapons + 14 Trinket Evolutions",
+    "Playable Raptor Roster With Unique Traits",
+    "Graze Near-Miss Boosts, Pounce & Rampage",
+    "Teeth Meta-Progression & Endless Jungle Loops"
+  ],
+  "reviewSummary": "Overwhelmingly Positive",
+  "reviewCount": 1689,
+  "positivePercent": 98,
+  "shortDescription": "Dash, graze, pounce, and rampage as a razor-clawed velociraptor hunted by prehistoric swarms. Stack 14 primal weapons, pair them with trinkets to trigger catastrophic evolutions, crack Egg Nests for multi-reel feasts, and survive five ruthless acts.",
+  "aboutSections": [
+    {
+      "heading": "Outrun Extinction With Teeth and Claws",
+      "body": "Sickleclaw throws you straight into the Cretaceous undergrowth with zero hand-holding. Your weapons fire automatically while you weave between compy packs, armoured ankylosaurs, spitting dilophosaurs, and towering bosses.",
+      "bullets": [
+        "Unlockable raptors—Scar, Thief, Needle, Tar, Crest, Alpha, and more—each starting with signature weapons and traits.",
+        "Base Graze system rewards risky close shaves with sparks, chimes, burst speed, and Rage—upgradable to 4x potency via mutation.",
+        "Trigger Pounce (Space / R-Click) to leap out of encirclement and unleash Rampage (E) when your bloodlust peaks.",
+        "Crack Egg Nests and slay elites for Feast slot reels (with built-in bad-luck pity) and evolve maxed weapons into Extinction-tier powers."
+      ]
+    },
+    {
+      "heading": "Custom Instanced WebGL2 Carnage",
+      "body": "Built from scratch in vanilla JavaScript and WebGL2 with instanced shadows, dynamic gore/terrain decals, adaptive resolution tuning, and zero runtime bloat.",
+      "bullets": [
+        "Play seamlessly with Keyboard, Mouse steering, Gamepad, or Touch virtual stick.",
+        "Automatic quality tuning keeps late-game Act 4–5 swarms silky smooth on laptops and older GPUs.",
+        "Checkpoints, infinite Jungle Loop mode, Field Guide bestiary, and permanent Teeth upgrades."
+      ]
+    }
+  ],
+  "systemRequirements": {
+    "minimum": {
+      "os": "Modern Browser with WebGL 2",
+      "processor": "Reflexes fast enough to graze a charging Carnotaurus",
+      "memory": "2 GB RAM",
+      "graphics": "WebGL 2 GPU (Auto-tuning & Low preset built into Settings)",
+      "storage": "68 MB (instant browser launch)",
+      "additionalNotes": "Leave the heads, save yourself."
+    },
+    "recommended": {
+      "os": "Windows 11 / macOS / Linux + Keyboard, Mouse, or Controller",
+      "processor": "Quad-Core CPU for Act 5 mega-hordes",
+      "memory": "4 GB RAM",
+      "graphics": "Dedicated GPU for high-DPI instanced shadows & gore decals",
+      "storage": "68 MB + localStorage for Teeth upgrades",
+      "additionalNotes": "Sauropods with hair? I think not."
+    }
+  },
+  "reviews": [
+    {
+      "id": "sc-rev-1",
+      "author": "TheSquire_Option3",
+      "avatarInitials": "TS",
+      "avatarColor": "#9c281c",
+      "hoursOnRecord": "57.3 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Stop calling them episodes!! My 12-second clips of getting ambushed by compys are serious prehistoric documentaries. Leave the heads, save yourself.",
+      "helpfulCount": 276,
+      "funnyCount": 89
+    },
+    {
+      "id": "sc-rev-2",
+      "author": "TheTinker_NoIndiana",
+      "avatarInitials": "TT",
+      "avatarColor": "#6c584c",
+      "hoursOnRecord": "42.9 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Dying is harder than I expected—until Act 4 hits and the whole jungle is salted with danger. Still way better than my workweek. Certified Noice.",
+      "helpfulCount": 189,
+      "funnyCount": 54
+    },
+    {
+      "id": "sc-rev-3",
+      "author": "TheWizard_Overnight",
+      "avatarInitials": "TW",
+      "avatarColor": "#3a5a40",
+      "hoursOnRecord": "91.6 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Got blamed for the AI apocalypse, stayed up building an overnight launcher anyway, and still cleared Act 5 with Scar. Sauropods with hair? I think not.",
+      "helpfulCount": 223,
+      "funnyCount": 62
+    },
+    {
+      "id": "sc-rev-4",
+      "author": "HexCrafter_Wool",
+      "avatarInitials": "HC",
+      "avatarColor": "#4a304d",
+      "hoursOnRecord": "24.1 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Zero holiday sweaters, zero cozy bridges, just pure Cretaceous tooth and claw. Cracked an Egg Nest after two dry drops for a 3-reel feast—now that's what I call noice.",
+      "helpfulCount": 159,
+      "funnyCount": 36
+    }
+  ],
+  "patchNotes": [
+    {
+      "id": "sc-patch-1",
+      "version": "v1.0.5",
+      "date": "Dec 23, 2026",
+      "badge": "EXTINCTION PATCH",
+      "title": "Universal Graze Mechanics, Feast Pity & Auto-Resolution Cap",
+      "summary": "Unlocked base near-miss grazing for all raptors, added dry-spell protection on Feast chests + Egg Nest jackpots, and capped high-DPI auto scaling.",
+      "highlights": [
+        "Base Graze now rewards all raptors with sparks, chimes, speed burst, and Rage (with Graze mutation scaling 4x).",
+        "Added Feast dry-spell pity (guaranteed >=3 reels after 2 single-reel kills) and +15% Egg Nest jackpot odds.",
+        "Capped auto-quality maxDpr at 1.5 for rock-steady framerates during late-game swarms."
+      ]
+    }
+  ],
+  "activityEntries": [
+    {
+      "id": "sc-act-1",
+      "date": "Dec 23, 2026",
+      "author": "North Pole Dev Co.",
+      "type": "release",
+      "title": "Sickleclaw stalks onto the 2026 Winter Sale",
+      "detail": "Zero holiday sweaters, 100% Cretaceous tooth and claw. Pick Scar and start hunting."
+    }
+  ],
+  "controls": [
+    { "input": "W A S D / Mouse Hold", "action": "Move Raptor (Weapons Auto-Fire)" },
+    { "input": "Space / R-Click / A", "action": "Pounce Dash" },
+    { "input": "E / Q / B / X", "action": "Trigger Rampage (Full Rage)" },
+    { "input": "1 - 5 / R", "action": "Pick Level-Up Card / Reroll" },
+    { "input": "Esc / P", "action": "Pause & Damage Breakdown" }
+  ],
+  "logoPosition": "bottom-left",
+  "featuredOrder": 4,
+  "assets": {
+    "hero": "games/sickleclaw/hero.png",
+    "logo": "games/sickleclaw/logo.png",
+    "libraryCapsule": "games/sickleclaw/library-capsule.png",
+    "header": "games/sickleclaw/header.png",
+    "mainCapsule": "games/sickleclaw/main-capsule.png",
+    "smallCapsule": "games/sickleclaw/small-capsule.png",
+    "icon": "games/sickleclaw/icon.png",
+    "trailer": "games/sickleclaw/trailer.mp4",
+    "trailerPoster": "games/sickleclaw/trailer-poster.jpg",
+    "screenshots": [
+      "games/sickleclaw/screenshots/01.png",
+      "games/sickleclaw/screenshots/02.png",
+      "games/sickleclaw/screenshots/03.png",
+      "games/sickleclaw/screenshots/04.png",
+      "games/sickleclaw/screenshots/05.png"
+    ]
+  }
+}

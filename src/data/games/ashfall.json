@@ -1,0 +1,205 @@
+{
+  "slug": "ashfall",
+  "appId": 202602,
+  "title": "Ashfall: St. Jude Parish",
+  "subtitle": "St. Jude Parish",
+  "tagline": "A flooded Houston street, an idling fire truck, and a burning cathedral barred from the inside. A 3D Souls-like built in Three.js.",
+  "playUrl": "https://pgsimpso.github.io/Ashfall/",
+  "embedAllowed": true,
+  "developer": "North Pole Dev Co.",
+  "publisher": "North Pole Dev Co.",
+  "releaseDate": "Dec 23, 2026",
+  "originalPrice": 39.99,
+  "discountPercent": 100,
+  "installSizeMB": 248,
+  "accentColor": "#e08b46",
+  "genres": ["Action", "Action RPG", "Souls-like", "Dark Fantasy"],
+  "tags": [
+    "Souls-like",
+    "Third-Person",
+    "Dark Fantasy",
+    "Difficult",
+    "Gothic",
+    "Atmospheric",
+    "Three.js",
+    "Boss Rush"
+  ],
+  "features": [
+    "Single-player Campaign (?parish)",
+    "Practice Boss Duel & Vigils (?duel)",
+    "Full Controller, Keyboard & Touch Support",
+    "120Hz Combat & 60Hz Ragdoll Physics",
+    "Infinite New Game Plus Scaling"
+  ],
+  "reviewSummary": "Overwhelmingly Positive",
+  "reviewCount": 1847,
+  "positivePercent": 98,
+  "shortDescription": "Play a Houston arson investigator tracking an unnatural fire from a flooded avenue beside Engine 7 down through the submerged pumps beneath St. Jude Parish. Master the Ember-Forged Halligan Axe, Ghost-Flame Lantern interrupts, silent backstabs, and brutal boss duels against the Ash Fiend and Bell Keeper.",
+  "aboutSections": [
+    {
+      "heading": "The Church Doors Are Barred From the Inside",
+      "body": "Engine 7 still idles in the storm surge at the foot of St. Jude Parish, its supply hose severed from within. Armed with a blazing Halligan pick-axe, a cold blue parish lantern, and a handful of Crimson Tincture flasks, descend the flooded spillway, slip past prowling Glassback Hounds and iron-masked Watchmen, uncover three case exhibits, and silence the Bell Keeper inside the nave.",
+      "bullets": [
+        "Methodical 120Hz Souls-like combat with directional rolls, perfect-dodge stamina/focus recovery, 3-hit cleave chains, and 200-damage stealth backstabs when your axe glows gold.",
+        "Ghost-Flame Parish Lantern (Q) fires a piercing cold-flame beam across lock-on range—lure lone Glassback Hounds from their pack or knock the Ash Fiend straight out of a midair swing.",
+        "Three Case Evidence relics hidden across the parish permanently unlock +1 Healing Flask (Split Brass Coupling), +20% Axe Damage (Votive Stained Glass), and +35% Lantern Burst Damage (Charred Bell Wire).",
+        "Non-pausing neo-retro diegetic equipment menu: hard-swap reserve weapons and armor—Halligan Axe, Pike Pole, Breaching Sledge, Sanctuary Thurible, Oilskin Coat, and Belfry Plate—without freezing the world."
+      ]
+    },
+    {
+      "heading": "Built for Endless Rematches & New Game Plus",
+      "body": "Once the Bell Keeper falls, St. Jude Parish doesn't stop—infinite New Game Plus cycles steadily escalate enemy vitality, damage, and attack speed. Want pure boss practice? Open Practice Duel from the pause menu to challenge the Ash Fiend across escalating Vigils.",
+      "bullets": [
+        "Real-time WebGL 2 PBR lighting with rain-slicked reflections, volumetric storm clouds, stained glass shafts, and optional 4×4 Bayer dithering.",
+        "Six CMU Graphics Lab human motion-capture recordings baked directly to the investigator rig, paired with 60Hz Crashcat multi-body ragdolls on fallen enemies.",
+        "Automatic input-prompt switching across Keyboard & Mouse, Xbox / PlayStation / Nintendo gamepads, and mobile touch controls."
+      ]
+    }
+  ],
+  "systemRequirements": {
+    "minimum": {
+      "os": "Modern Browser with WebGL 2 & Hardware Acceleration",
+      "processor": "Capable of reading an Ash Fiend mace wind-up at 120Hz",
+      "memory": "4 GB RAM",
+      "graphics": "WebGL 2 GPU (Low Graphics & Reduced Motion toggles built in)",
+      "storage": "248 MB (or literally zero if you just click Play in browser)",
+      "additionalNotes": "Turnout boots recommended. Do not attempt to drink Crimson Tincture mid-swing."
+    },
+    "recommended": {
+      "os": "Windows 11 / macOS / Linux + Standard Gamepad or Mouse & Keyboard",
+      "processor": "Enough poise to survive the Bell Keeper's second toll",
+      "memory": "8 GB RAM",
+      "graphics": "Dedicated GPU for maximum rain-slicked cathedral reflections",
+      "storage": "248 MB + plenty of localStorage for NG+7 bragging rights",
+      "additionalNotes": "Opening the equipment menu will NOT pause the Sluice Watchman's harpoon charge."
+    }
+  },
+  "reviews": [
+    {
+      "id": "ash-rev-1",
+      "author": "TheTinker_NoIndiana",
+      "avatarInitials": "TT",
+      "avatarColor": "#9e2a2b",
+      "hoursOnRecord": "64.2 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Better than being trapped in Indiana with four giant broken printers and ink-dust clouds. At least the Ash Fiend has the decency to set things on fire cleanly.\n\nInterrupted him midair with the Ghost-Flame Lantern and felt unstoppable—then he caught me mid-roll. If anyone asks, I dropped a wrench on my own face.",
+      "helpfulCount": 312,
+      "funnyCount": 94
+    },
+    {
+      "id": "ash-rev-2",
+      "author": "TheWizard_Overnight",
+      "avatarInitials": "TW",
+      "avatarColor": "#1d5b79",
+      "hoursOnRecord": "31.8 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "I've never heard of these companies, but it is all my fault.\n\n# GREAT BOSS\n## TERRIFYING BELL\n### **ASTERISK VICTORY ***\n\nJust a small shift in strategy and 3 hours of redoing the fight. Best Christmas present I've gotten so far this year—now I can conduct business!",
+      "helpfulCount": 248,
+      "funnyCount": 87
+    },
+    {
+      "id": "ash-rev-3",
+      "author": "TheSquire_Option3",
+      "avatarInitials": "TS",
+      "avatarColor": "#6b4f2a",
+      "hoursOnRecord": "44.5 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Prayer > spells. Earned my Sunday Church Raiders badge in the nave and only got interrupted mid-Crimson Flask four times. Possible I'll try NG+2—depends on her. Update: She did not say no.",
+      "helpfulCount": 184,
+      "funnyCount": 63
+    },
+    {
+      "id": "ash-rev-4",
+      "author": "TheStrategist_RGB",
+      "avatarInitials": "SR",
+      "avatarColor": "#4f3a65",
+      "hoursOnRecord": "118.5 hrs",
+      "recommended": true,
+      "datePosted": "December 23, 2026",
+      "body": "Kept receipts on every single Glassback Hound ambush. Even when the cathedral got dark I kept my RGB gaming rig at 100% brightness—stop trying to dim my light!!",
+      "helpfulCount": 209,
+      "funnyCount": 52
+    }
+  ],
+  "patchNotes": [
+    {
+      "id": "ash-patch-1",
+      "version": "v1.0.0",
+      "date": "Dec 23, 2026",
+      "badge": "WINTER SALE RELEASE",
+      "title": "St. Jude Parish Campaign, Practice Duel Vigils & Infinite NG+",
+      "summary": "Full Houston arson-mystery campaign from Engine 7 to the Bell Keeper's nave, complete with non-pausing diegetic equipment swapping, 60Hz ragdolls, and endless New Game Plus.",
+      "highlights": [
+        "Campaign spans Flooded Avenue, Spillway, Intake Lantern, Forebay, Chainwalk Cistern, West Cloister, and St. Jude Nave.",
+        "Added 200-damage stealth backstabs (240 with Votive Stained Glass) with ember-glow Halligan Axe cue.",
+        "Added Practice Duel mode (?duel) against the Ash Fiend with escalating Vigils and personal best tracking.",
+        "Integrated 6 CMU Motion Capture recordings, Crashcat ragdoll physics, and optional 4×4 Bayer retro dithering."
+      ]
+    }
+  ],
+  "activityEntries": [
+    {
+      "id": "ash-act-1",
+      "date": "Dec 23, 2026",
+      "author": "North Pole Dev Co.",
+      "type": "release",
+      "title": "Ashfall: St. Jude Parish arrived in the 2026 Winter Sale",
+      "detail": "Investigate the Engine 7 blaze, claim all three evidence exhibits, and challenge infinite New Game Plus—100% off for friends."
+    },
+    {
+      "id": "ash-act-2",
+      "date": "Dec 22, 2026",
+      "author": "North Pole Dev Co.",
+      "type": "milestone",
+      "title": "Dual Trailer Showdown: Claude Code vs. Codex CLI",
+      "detail": "Both Claude Code (Opus 5.6) and Codex CLI (GPT-6.3-Astra) directed custom trailers on the Store Page—watch both in the carousel and pick your favorite!"
+    }
+  ],
+  "controls": [
+    { "input": "W A S D", "action": "Move (Shift = Sprint)" },
+    { "input": "Space / B", "action": "Dodge Roll (Perfect Dodge restores Focus)" },
+    { "input": "L-Click / J", "action": "Light Attack / Stealth Backstab" },
+    { "input": "R-Click / K", "action": "Heavy Attack" },
+    { "input": "Q / LB", "action": "Ghost-Flame Lantern Burst" },
+    { "input": "F / X", "action": "Crimson Tincture Flask (Heal)" },
+    { "input": "C / D-Down", "action": "Bitter Ash-Salt Phial (Quick Slot)" },
+    { "input": "T / M-Click", "action": "Toggle Enemy Lock-On" },
+    { "input": "E / A", "action": "Collect Evidence / Rest / Operate Gate" }
+  ],
+  "logoPosition": "bottom-left",
+  "featuredOrder": 1,
+  "assets": {
+    "hero": "games/ashfall/hero.png",
+    "logo": "games/ashfall/logo.png",
+    "libraryCapsule": "games/ashfall/library-capsule.png",
+    "header": "games/ashfall/header.png",
+    "mainCapsule": "games/ashfall/main-capsule.png",
+    "smallCapsule": "games/ashfall/small-capsule.png",
+    "icon": "games/ashfall/icon.png",
+    "trailer": "games/ashfall/trailer-claude.mp4",
+    "trailerPoster": "games/ashfall/trailer-claude-poster.jpg",
+    "trailers": [
+      {
+        "src": "games/ashfall/trailer-claude.mp4",
+        "poster": "games/ashfall/trailer-claude-poster.jpg",
+        "label": "Trailer — Claude (Opus 5.6)"
+      },
+      {
+        "src": "games/ashfall/trailer-codex.mp4",
+        "poster": "games/ashfall/trailer-codex-poster.jpg",
+        "label": "Trailer — Codex (GPT-6.3-Astra)"
+      }
+    ],
+    "screenshots": [
+      "games/ashfall/screenshots/01.png",
+      "games/ashfall/screenshots/02.png",
+      "games/ashfall/screenshots/03.png",
+      "games/ashfall/screenshots/04.png",
+      "games/ashfall/screenshots/05.png",
+      "games/ashfall/screenshots/06.png"
+    ]
+  }
+}

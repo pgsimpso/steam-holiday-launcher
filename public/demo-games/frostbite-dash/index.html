@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frostbite Dash</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #071324; font-family: "Segoe UI", system-ui, sans-serif; color: #eef7ff; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #overlay {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: radial-gradient(circle at center, rgba(11, 29, 52, 0.58), rgba(5, 13, 25, 0.88));
+      transition: opacity 0.25s;
+    }
+    #overlay.hidden { opacity: 0; pointer-events: none; }
+    h1 { font-size: clamp(36px, 6vw, 68px); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 10%, #7ad8ff 65%, #ffd166 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(0,0,0,0.7)); }
+    p { font-size: 16px; color: #b9dbf5; max-width: 520px; text-align: center; }
+    button {
+      margin-top: 8px; padding: 14px 36px; border: none; border-radius: 4px;
+      background: linear-gradient(90deg, #5ba32b, #8ed629); color: #fff;
+      font-size: 17px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 6px 24px rgba(117, 176, 34, 0.45);
+    }
+    button:hover { filter: brightness(1.1); }
+    #hud {
+      position: fixed; top: 18px; left: 22px; right: 22px; display: flex;
+      justify-content: space-between; align-items: center; pointer-events: none;
+      font-weight: 800; font-size: 18px; text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+    }
+    .pill { background: rgba(9, 22, 38, 0.72); border: 1px solid rgba(102, 192, 244, 0.45);
+      padding: 8px 16px; border-radius: 6px; display: flex; gap: 18px; }
+    .gold { color: #ffd166; }
+    .cyan { color: #66c0f4; }
+    .green { color: #a4e83a; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <div class="pill">
+      <span>SCORE <span id="score" class="gold">0</span></span>
+      <span>COMBO <span id="combo" class="green">x1</span></span>
+    </div>
+    <div class="pill">
+      <span>BOOST <span id="boost" class="cyan">100%</span></span>
+      <span>GIFTS <span id="gifts" class="gold">0</span></span>
+    </div>
+  </div>
+  <div id="overlay">
+    <h1>FROSTBITE DASH</h1>
+    <p>Pilot the Turbo Sleigh through the northern aurora! Collect glowing presents &amp; star combos while dodging glacial spires. Use <strong>Arrow Keys / WASD</strong> to steer and <strong>Space</strong> for Reindeer Overdrive.</p>
+    <button id="startBtn" data-start="true">LAUNCH SLEIGH</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+    const startBtn = document.getElementById('startBtn');
+    const scoreEl = document.getElementById('score');
+    const comboEl = document.getElementById('combo');
+    const boostEl = document.getElementById('boost');
+    const giftsEl = document.getElementById('gifts');
+
+    let W = 1280, H = 720;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Space' && !running) startGame();
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    let running = false;
+    let t = 0;
+    let score = 0, combo = 1, gifts = 0, boost = 100;
+    const player = { x: 240, y: 360, vy: 0, vx: 0 };
+    const stars = Array.from({ length: 90 }, (_, i) => ({
+      x: (i * 173) % 1400, y: (i * 97) % 520, s: 1 + (i % 3), sp: 0.4 + (i % 4) * 0.35
+    }));
+    const snow = Array.from({ length: 70 }, (_, i) => ({
+      x: (i * 199) % 1400, y: (i * 131) % 720, r: 1.5 + (i % 4), vx: -2.2 - (i % 3), vy: 1 + (i % 3) * 0.6
+    }));
+    const items = [];
+    const obstacles = [];
+    const particles = [];
+
+    function spawnInitialEntities() {
+      items.length = 0;
+      obstacles.length = 0;
+      for (let i = 0; i < 9; i++) {
+        items.push({
+          x: 420 + i * 150,
+          y: 150 + ((i * 137) % Math.max(220, H - 280)),
+          kind: i % 3 === 0 ? 'star' : 'gift',
+          color: ['#ff4d5a', '#4ce0b3', '#ffd166', '#58b8ff'][i % 4],
+          phase: i * 0.8
+        });
+      }
+      for (let i = 0; i < 5; i++) {
+        obstacles.push({
+          x: 680 + i * 260,
+          y: 120 + ((i * 193) % Math.max(240, H - 260)),
+          r: 22 + (i % 3) * 8
+        });
+      }
+    }
+    spawnInitialEntities();
+
+    function burst(x, y, color, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const sp = 2 + Math.random() * 6;
+        particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color, r: 2 + Math.random() * 3.5 });
+      }
+    }
+
+    function startGame() {
+      running = true;
+      score = 0; combo = 1; gifts = 0; boost = 100;
+      player.x = Math.min(260, W * 0.22);
+      player.y = H * 0.48;
+      spawnInitialEntities();
+      overlay.classList.add('hidden');
+      burst(player.x + 20, player.y, '#ffd166', 24);
+    }
+    startBtn.addEventListener('click', startGame);
+
+    function drawPineSilhouette(baseY, speed, color, scale, offset) {
+      ctx.fillStyle = color;
+      const step = 92 * scale;
+      const shift = (t * speed + offset) % step;
+      for (let x = -step; x < W + step * 2; x += step) {
+        const px = x - shift;
+        const h = (85 + Math.sin(x * 0.03) * 28) * scale;
+        ctx.beginPath();
+        ctx.moveTo(px, baseY - h);
+        ctx.lineTo(px - 38 * scale, baseY + 10);
+        ctx.lineTo(px + 38 * scale, baseY + 10);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillRect(0, baseY, W, H - baseY);
+    }
+
+    function drawSleigh(x, y, boosting) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.max(-0.24, Math.min(0.24, player.vy * 0.035)));
+
+      // Thruster flame
+      const flameLen = boosting ? 54 + Math.sin(t * 0.8) * 14 : 26 + Math.sin(t * 0.5) * 6;
+      const grad = ctx.createLinearGradient(-22, 0, -22 - flameLen, 0);
+      grad.addColorStop(0, boosting ? '#fff6b0' : '#7ad8ff');
+      grad.addColorStop(0.5, boosting ? '#ff9f43' : '#1a9fff');
+      grad.addColorStop(1, 'rgba(26,159,255,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(-20, -8);
+      ctx.lineTo(-22 - flameLen, 0);
+      ctx.lineTo(-20, 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Gold runners
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-28, 17);
+      ctx.lineTo(30, 17);
+      ctx.quadraticCurveTo(42, 17, 40, 6);
+      ctx.stroke();
+
+      // Sleigh body
+      ctx.fillStyle = '#d92638';
+      ctx.beginPath();
+      ctx.moveTo(-24, -10);
+      ctx.lineTo(24, -6);
+      ctx.quadraticCurveTo(36, -6, 32, 11);
+      ctx.lineTo(-22, 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Santa hat & glowing cockpit
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(4, -14, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#d92638';
+      ctx.beginPath(); ctx.moveTo(-4, -15); ctx.lineTo(4, -27); ctx.lineTo(13, -15); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(13, -22, 3.2, 0, Math.PI * 2); ctx.fill();
+
+      // Lead holographic reindeer nose beacon
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.7)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(30, 2); ctx.lineTo(54, -4); ctx.stroke();
+      ctx.fillStyle = '#ff3b4a';
+      ctx.shadowColor = '#ff3b4a';
+      ctx.shadowBlur = 16;
+      ctx.beginPath(); ctx.arc(58, -5, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function frame() {
+      t += 1;
+      const boosting = running && (keys['Space'] || keys['ShiftLeft']) && boost > 5;
+      const worldSpeed = boosting ? 11.5 : 6.2;
+
+      if (running) {
+        const accel = 0.85;
+        if (keys['ArrowUp'] || keys['KeyW']) player.vy -= accel;
+        if (keys['ArrowDown'] || keys['KeyS']) player.vy += accel;
+        if (keys['ArrowLeft'] || keys['KeyA']) player.vx -= accel * 0.8;
+        if (keys['ArrowRight'] || keys['KeyD']) player.vx += accel * 0.8;
+        player.vy *= 0.89;
+        player.vx *= 0.89;
+        player.x = Math.max(80, Math.min(W * 0.62, player.x + player.vx));
+        player.y = Math.max(76, Math.min(H - 120, player.y + player.vy));
+
+        if (boosting) {
+          boost = Math.max(0, boost - 0.85);
+          score += 3;
+          if (t % 2 === 0) particles.push({ x: player.x - 28, y: player.y + (Math.random() - 0.5) * 14, vx: -6, vy: (Math.random() - 0.5) * 1.5, life: 1, color: '#ffd166', r: 3 });
+        } else {
+          boost = Math.min(100, boost + 0.35);
+          score += 1;
+        }
+      } else {
+        // Gentle attract mode motion
+        player.y = H * 0.48 + Math.sin(t * 0.04) * 28;
+      }
+
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#051020');
+      sky.addColorStop(0.52, '#0d2a49');
+      sky.addColorStop(1, '#184b6e');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Aurora waves
+      ctx.save();
+      for (let a = 0; a < 2; a++) {
+        const g = ctx.createLinearGradient(0, 80 + a * 70, W, 240 + a * 40);
+        g.addColorStop(0, 'rgba(76, 224, 179, 0)');
+        g.addColorStop(0.35, a === 0 ? 'rgba(76, 224, 179, 0.24)' : 'rgba(102, 192, 244, 0.2)');
+        g.addColorStop(0.7, a === 0 ? 'rgba(102, 192, 244, 0.18)' : 'rgba(162, 117, 255, 0.18)');
+        g.addColorStop(1, 'rgba(76, 224, 179, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 170 + a * 40);
+        for (let x = 0; x <= W; x += 60) {
+          ctx.lineTo(x, 120 + a * 55 + Math.sin(x * 0.005 + t * 0.015 + a * 2) * 34);
+        }
+        ctx.lineTo(W, 290 + a * 50);
+        ctx.lineTo(0, 290 + a * 50);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Moon
+      ctx.save();
+      ctx.fillStyle = '#fff6cf';
+      ctx.shadowColor = '#ffe48f';
+      ctx.shadowBlur = 45;
+      ctx.beginPath(); ctx.arc(W * 0.82, H * 0.22, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Stars
+      ctx.fillStyle = '#e7f5ff';
+      for (const s of stars) {
+        s.x -= s.sp * (boosting ? 1.8 : 1);
+        if (s.x < 0) s.x = W + 10;
+        ctx.globalAlpha = 0.55 + Math.sin(t * 0.06 + s.x) * 0.35;
+        ctx.fillRect(s.x, s.y, s.s, s.s);
+      }
+      ctx.globalAlpha = 1;
+
+      // Parallax Pine Forests
+      drawPineSilhouette(H - 84, worldSpeed * 0.32, '#0b2c3b', 1.2, 0);
+      drawPineSilhouette(H - 42, worldSpeed * 0.68, '#104046', 0.95, 50);
+
+      // Collectible Gifts & Stars
+      for (const it of items) {
+        it.x -= worldSpeed;
+        const bobY = it.y + Math.sin(t * 0.07 + it.phase) * 12;
+        if (it.x < -40) {
+          it.x = W + 60 + Math.random() * 240;
+          it.y = 95 + Math.random() * (H - 220);
+        }
+        ctx.save();
+        ctx.translate(it.x, bobY);
+        ctx.shadowColor = it.color;
+        ctx.shadowBlur = 16;
+        if (it.kind === 'star') {
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          for (let k = 0; k < 10; k++) {
+            const r = k % 2 === 0 ? 15 : 6.5;
+            const ang = (Math.PI * k) / 5 - Math.PI / 2 + t * 0.03;
+            ctx[k === 0 ? 'moveTo' : 'lineTo'](Math.cos(ang) * r, Math.sin(ang) * r);
+          }
+          ctx.closePath(); ctx.fill();
+        } else {
+          ctx.fillStyle = it.color;
+          ctx.fillRect(-13, -13, 26, 26);
+          ctx.fillStyle = '#fff5d6';
+          ctx.fillRect(-3, -13, 6, 26);
+          ctx.fillRect(-13, -3, 26, 6);
+        }
+        ctx.restore();
+
+        if (running && Math.hypot(player.x - it.x, player.y - bobY) < 42) {
+          gifts += 1;
+          combo = Math.min(12, combo + 1);
+          score += 150 * combo;
+          boost = Math.min(100, boost + 18);
+          burst(it.x, bobY, it.color, 20);
+          it.x = W + 90 + Math.random() * 260;
+          it.y = 95 + Math.random() * (H - 220);
+        }
+      }
+
+      // Glacial Crystal Obstacles
+      for (const ob of obstacles) {
+        ob.x -= worldSpeed * 1.08;
+        if (ob.x < -60) {
+          ob.x = W + 140 + Math.random() * 340;
+          ob.y = 95 + Math.random() * (H - 230);
+        }
+        ctx.save();
+        ctx.translate(ob.x, ob.y);
+        ctx.fillStyle = '#8ad8ff';
+        ctx.strokeStyle = '#dff5ff';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = '#46b5ff';
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.moveTo(0, -ob.r);
+        ctx.lineTo(ob.r * 0.72, 0);
+        ctx.lineTo(0, ob.r);
+        ctx.lineTo(-ob.r * 0.72, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        if (running && Math.hypot(player.x - ob.x, player.y - ob.y) < ob.r + 20) {
+          combo = 1;
+          burst(ob.x, ob.y, '#8ad8ff', 24);
+          ob.x = W + 240 + Math.random() * 280;
+          ob.y = 100 + Math.random() * (H - 230);
+        }
+      }
+
+      // Player Sleigh
+      drawSleigh(player.x, player.y, boosting);
+
+      // Burst Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.life -= 0.032;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Foreground Snow
+      ctx.fillStyle = 'rgba(235, 248, 255, 0.78)';
+      for (const fl of snow) {
+        fl.x += fl.vx * (boosting ? 1.7 : 1);
+        fl.y += fl.vy;
+        if (fl.x < -10) fl.x = W + 10;
+        if (fl.y > H + 10) fl.y = -10;
+        ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      scoreEl.textContent = score.toLocaleString();
+      comboEl.textContent = `x${combo}`;
+      boostEl.textContent = `${Math.round(boost)}%`;
+      giftsEl.textContent = String(gifts);
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
