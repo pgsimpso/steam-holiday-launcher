@@ -17,7 +17,7 @@ export const AchievementToast: React.FC<AchievementToastProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-12 right-4 z-[60] w-[340px] max-w-[calc(100vw-2rem)] bg-gradient-to-r from-[#1c2633] via-[#223142] to-[#1a2430] border border-[#ffd166]/70 shadow-[0_12px_34px_rgba(0,0,0,0.75)] rounded-sm p-3.5 flex items-start gap-3 text-white"
+      className="fixed bottom-12 right-4 z-[60] w-[340px] max-w-[calc(100vw-2rem)] bg-gradient-to-r from-[#1a3228] via-[#203f33] to-[#182e25] border border-[#ffd166]/70 shadow-[0_12px_34px_rgba(0,0,0,0.75)] rounded-sm p-3.5 flex items-start gap-3 text-white"
     >
       <div className="w-11 h-11 rounded-sm bg-gradient-to-br from-[#3c5722] to-[#233616] border border-[#beee11]/60 flex items-center justify-center text-xl shrink-0 shadow-inner">
         <span aria-hidden="true">{achievement.badgeEmoji}</span>
@@ -38,7 +38,7 @@ export const AchievementToast: React.FC<AchievementToastProps> = ({
         <div className="mt-1 text-sm font-bold text-white leading-tight truncate">
           {achievement.title}
         </div>
-        <div className="mt-0.5 text-[11px] text-[#9ec4df] line-clamp-2 leading-snug">
+        <div className="mt-0.5 text-[11px] text-[#cdc4b0] line-clamp-2 leading-snug">
           {achievement.scopeLabel} · {achievement.description}
         </div>
       </div>

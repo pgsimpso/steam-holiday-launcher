@@ -70,17 +70,17 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
   };
 
   return (
-    <div className="min-h-full bg-[#1b2838] text-[#c7d5e0] pb-16">
+    <div className="min-h-full bg-[#1a352a] text-[#c7d5e0] pb-16">
       {/* Classic Steam Store Sub-Nav Gradient Bar */}
       <div className="max-w-[1060px] mx-auto px-3 sm:px-6 pt-4 pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-sm bg-gradient-to-r from-[#316282]/90 via-[#2a5475]/90 to-[#1c3853]/95 border border-[#4a7ea1]/40 shadow-md">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-sm bg-gradient-to-r from-[#2f7b5d]/90 via-[#286f53]/90 to-[#1b4f3a]/95 border border-[#e7be55]/40 shadow-md">
           <div className="flex items-center flex-wrap gap-3 sm:gap-5 text-[12.5px] font-semibold text-[#e5eef6]">
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              Your Store
+              Gift Shop
             </button>
             <button
               type="button"
@@ -105,7 +105,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
               onClick={() => onNavigate({ view: 'library-home' })}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              In Library ({claimedSlugs.length}/{games.length})
+              In Stocking ({claimedSlugs.length}/{games.length})
             </button>
           </div>
 
@@ -115,9 +115,9 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="search the winter sale"
-              className="w-full bg-[#316282]/70 border border-[#193044] focus:border-[#66c0f4] rounded-sm pl-2.5 pr-8 py-1 text-xs text-white placeholder-[#a5c3d9] outline-none italic"
+              className="w-full bg-[#2f7b5d]/70 border border-[#184130] focus:border-[#f4cc66] rounded-sm pl-2.5 pr-8 py-1 text-xs text-white placeholder-[#cdc5b1] outline-none italic"
             />
-            <Search className="w-3.5 h-3.5 text-[#171a21] bg-[#66c0f4] p-0.5 rounded-[2px] absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#12231c] bg-[#f4cc66] p-0.5 rounded-[2px] absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
 
       <div className="max-w-[1060px] mx-auto px-3 sm:px-6 mt-7 space-y-10">
         {/* Personal Holiday Gift Note */}
-        <div className="bg-gradient-to-r from-[#16283a] via-[#1c354c] to-[#16283a] border border-[#3a688d]/60 rounded-sm p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-lg">
+        <div className="bg-gradient-to-r from-[#153729] via-[#1b4836] to-[#153729] border border-[#378666]/60 rounded-sm p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-lg">
           <div className="w-11 h-11 rounded-sm bg-[#b82030]/90 border border-[#ffd166]/60 flex items-center justify-center shrink-0 shadow">
             <Gift className="w-6 h-6 text-[#fff5d6]" />
           </div>
@@ -169,7 +169,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     type="button"
                     onClick={handlePrevFeatured}
                     aria-label="Previous featured game"
-                    className="hidden lg:flex items-center justify-center absolute -left-11 top-1/2 -translate-y-1/2 w-10 h-24 bg-gradient-to-r from-black/50 to-black/15 hover:from-[#66c0f4]/30 hover:to-transparent text-white rounded-l-sm transition-colors cursor-pointer"
+                    className="hidden lg:flex items-center justify-center absolute -left-11 top-1/2 -translate-y-1/2 w-10 h-24 bg-gradient-to-r from-black/50 to-black/15 hover:from-[#f4cc66]/30 hover:to-transparent text-white rounded-l-sm transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-7 h-7" />
                   </button>
@@ -177,21 +177,21 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     type="button"
                     onClick={handleNextFeatured}
                     aria-label="Next featured game"
-                    className="hidden lg:flex items-center justify-center absolute -right-11 top-1/2 -translate-y-1/2 w-10 h-24 bg-gradient-to-l from-black/50 to-black/15 hover:from-[#66c0f4]/30 hover:to-transparent text-white rounded-r-sm transition-colors cursor-pointer"
+                    className="hidden lg:flex items-center justify-center absolute -right-11 top-1/2 -translate-y-1/2 w-10 h-24 bg-gradient-to-l from-black/50 to-black/15 hover:from-[#f4cc66]/30 hover:to-transparent text-white rounded-r-sm transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-7 h-7" />
                   </button>
                 </>
               )}
 
-              <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] bg-[#0f1922] shadow-[0_8px_28px_rgba(0,0,0,0.6)] border border-[#24384c] overflow-hidden rounded-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.65fr_1fr] bg-[#0e2019] shadow-[0_8px_28px_rgba(0,0,0,0.6)] border border-[#224839] overflow-hidden rounded-sm">
                 {/* Main Featured Visual */}
                 <button
                   type="button"
                   onClick={() =>
                     onNavigate({ view: 'store-game', slug: featuredGame.slug })
                   }
-                  className="relative aspect-[1232/706] w-full overflow-hidden bg-[#0a1118] text-left cursor-pointer group/img"
+                  className="relative aspect-[1232/706] w-full overflow-hidden bg-[#0a1711] text-left cursor-pointer group/img"
                 >
                   <img
                     src={resolveAssetUrl(
@@ -201,21 +201,21 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.015]"
                   />
                   {claimedSlugs.includes(featuredGame.slug) && (
-                    <div className="absolute top-3 left-0 bg-[#66c0f4] text-[#0e1b26] text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 shadow">
-                      IN LIBRARY
+                    <div className="absolute top-3 left-0 bg-[#f4cc66] text-[#0d241b] text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 shadow">
+                      IN STOCKING
                     </div>
                   )}
                 </button>
 
                 {/* Right Info Panel (Real Steam 2x2 Thumbnail Grid + Pricing) */}
-                <div className="p-4 sm:p-5 flex flex-col justify-between bg-gradient-to-b from-[#0d1720] to-[#12202d]">
+                <div className="p-4 sm:p-5 flex flex-col justify-between bg-gradient-to-b from-[#0c1e17] to-[#112b20]">
                   <div>
                     <button
                       type="button"
                       onClick={() =>
                         onNavigate({ view: 'store-game', slug: featuredGame.slug })
                       }
-                      className="text-left text-xl sm:text-2xl font-light text-white hover:text-[#66c0f4] transition-colors cursor-pointer"
+                      className="text-left text-xl sm:text-2xl font-light text-white hover:text-[#f4cc66] transition-colors cursor-pointer"
                     >
                       {featuredGame.title}
                     </button>
@@ -231,7 +231,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                           onClick={() =>
                             onNavigate({ view: 'store-game', slug: featuredGame.slug })
                           }
-                          className="aspect-video overflow-hidden bg-[#182534] border border-transparent hover:border-[#66c0f4] opacity-85 hover:opacity-100 transition-all cursor-pointer"
+                          className="aspect-video overflow-hidden bg-[#173127] border border-transparent hover:border-[#f4cc66] opacity-85 hover:opacity-100 transition-all cursor-pointer"
                         >
                           <img
                             src={resolveAssetUrl(shot)}
@@ -245,14 +245,14 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     <div className="mt-4">
                       <div className="text-[15px] text-white font-medium">
                         {claimedSlugs.includes(featuredGame.slug)
-                          ? 'In Your Library'
+                          ? 'In Your Stocking'
                           : 'Now Available — Holiday Gift'}
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {featuredGame.tags.slice(0, 4).map((tag) => (
                           <span
                             key={tag}
-                            className="px-2 py-0.5 text-[11px] bg-[#24394c] text-[#9ec4df] rounded-[2px]"
+                            className="px-2 py-0.5 text-[11px] bg-[#224839] text-[#cdc4b0] rounded-[2px]"
                           >
                             {tag}
                           </span>
@@ -262,8 +262,8 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                   </div>
 
                   {/* Bottom Price & Action Row */}
-                  <div className="mt-5 pt-3 border-t border-[#223548] flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center bg-[#0a131c] rounded-[2px] overflow-hidden">
+                  <div className="mt-5 pt-3 border-t border-[#204436] flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center bg-[#0a1b14] rounded-[2px] overflow-hidden">
                       <span className="px-2 py-1 bg-[#4c6b22] text-[#beee11] font-extrabold text-sm">
                         -{featuredGame.discountPercent}%
                       </span>
@@ -285,10 +285,10 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                               slug: featuredGame.slug,
                             })
                           }
-                          className="px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#2a475e] hover:bg-[#366080] text-[#d7eeff] flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#285946] hover:bg-[#337a5d] text-[#d7eeff] flex items-center gap-1.5 cursor-pointer"
                         >
                           <Library className="w-3.5 h-3.5" />
-                          In Library
+                          In Stocking
                         </button>
                       ) : (
                         <button
@@ -296,7 +296,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                           onClick={() => onClaimGame(featuredGame.slug)}
                           className="px-3 py-1.5 rounded-sm text-xs font-bold steam-btn-store-green cursor-pointer"
                         >
-                          Add to Library
+                          Put in Stocking
                         </button>
                       )}
                       <button
@@ -304,7 +304,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                         onClick={() =>
                           onNavigate({ view: 'store-game', slug: featuredGame.slug })
                         }
-                        className="px-3 py-1.5 rounded-sm text-xs bg-[#243445] hover:bg-[#314860] text-white cursor-pointer"
+                        className="px-3 py-1.5 rounded-sm text-xs bg-[#224235] hover:bg-[#2f5b49] text-white cursor-pointer"
                       >
                         Store Page
                       </button>
@@ -327,8 +327,8 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                       aria-label={`Feature ${g.title}`}
                       className={`h-2 rounded-sm transition-all cursor-pointer ${
                         idx === safeFeaturedIdx
-                          ? 'w-7 bg-[#66c0f4]'
-                          : 'w-4 bg-[#394b5d] hover:bg-[#57728c]'
+                          ? 'w-7 bg-[#f4cc66]'
+                          : 'w-4 bg-[#305e4c] hover:bg-[#e7be55]'
                       }`}
                     />
                   ))}
@@ -341,7 +341,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
         {/* HOLIDAY COLLECTION BUNDLE */}
         <section
           id="holiday-bundle"
-          className="relative overflow-hidden rounded-sm border border-[#4c6b22]/80 bg-gradient-to-r from-[#162736] via-[#1c342b] to-[#162736] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+          className="relative overflow-hidden rounded-sm border border-[#4c6b22]/80 bg-gradient-to-r from-[#153327] via-[#1c342b] to-[#153327] p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2 max-w-xl">
@@ -362,7 +362,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     type="button"
                     onClick={() => onNavigate({ view: 'store-game', slug: g.slug })}
                     title={g.title}
-                    className="relative w-28 aspect-[920/430] rounded-[2px] overflow-hidden border border-[#3a556e] hover:border-[#66c0f4] transition-colors cursor-pointer"
+                    className="relative w-28 aspect-[920/430] rounded-[2px] overflow-hidden border border-[#366955] hover:border-[#f4cc66] transition-colors cursor-pointer"
                   >
                     <img
                       src={resolveAssetUrl(g.assets.header)}
@@ -380,7 +380,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
             </div>
 
             <div className="flex flex-col sm:items-end gap-3 shrink-0">
-              <div className="inline-flex items-center bg-[#0d1720] border border-[#2d4256] rounded-sm overflow-hidden">
+              <div className="inline-flex items-center bg-[#0c1e17] border border-[#2a5242] rounded-sm overflow-hidden">
                 <span className="px-3 py-2 bg-[#4c6b22] text-[#beee11] font-black text-lg">
                   -100%
                 </span>
@@ -399,7 +399,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                   className="px-5 py-2.5 rounded-sm text-sm font-bold steam-btn-play text-white flex items-center gap-2 cursor-pointer"
                 >
                   <Library className="w-4 h-4" />
-                  All Claimed — Open Library
+                  All Claimed — Open Stocking
                 </button>
               ) : (
                 <button
@@ -419,14 +419,14 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
         <section>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-[14px] font-semibold uppercase tracking-[0.12em] text-white flex items-center gap-2">
-              <Tag className="w-4 h-4 text-[#66c0f4]" />
+              <Tag className="w-4 h-4 text-[#f4cc66]" />
               Winter Sale Catalog ({filteredGames.length})
             </h2>
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-xs text-[#66c0f4] hover:underline"
+                className="text-xs text-[#f4cc66] hover:underline"
               >
                 Clear filter
               </button>
@@ -434,7 +434,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
           </div>
 
           {filteredGames.length === 0 ? (
-            <div className="bg-[#16202d] border border-[#283b50] rounded-sm p-8 text-center text-sm text-[#8f98a0]">
+            <div className="bg-[#152b22] border border-[#264c3d] rounded-sm p-8 text-center text-sm text-[#8f98a0]">
               No Winter Sale games matched &ldquo;{searchQuery}&rdquo;.
             </div>
           ) : (
@@ -444,12 +444,12 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                 return (
                   <article
                     key={game.slug}
-                    className="flex flex-col bg-[#16202d] border border-[#24384c] hover:border-[#66c0f4]/80 rounded-sm overflow-hidden shadow-lg transition-all hover:-translate-y-0.5"
+                    className="flex flex-col bg-[#152b22] border border-[#224839] hover:border-[#f4cc66]/80 rounded-sm overflow-hidden shadow-lg transition-all hover:-translate-y-0.5"
                   >
                     <button
                       type="button"
                       onClick={() => onNavigate({ view: 'store-game', slug: game.slug })}
-                      className="relative aspect-[920/430] w-full overflow-hidden bg-[#0e151e] cursor-pointer group"
+                      className="relative aspect-[920/430] w-full overflow-hidden bg-[#0d1c16] cursor-pointer group"
                     >
                       <img
                         src={resolveAssetUrl(game.assets.header)}
@@ -457,8 +457,8 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       {isClaimed && (
-                        <span className="absolute top-2.5 left-0 bg-[#66c0f4] text-[#0e1b26] text-[10.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 shadow">
-                          IN LIBRARY
+                        <span className="absolute top-2.5 left-0 bg-[#f4cc66] text-[#0d241b] text-[10.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 shadow">
+                          IN STOCKING
                         </span>
                       )}
                     </button>
@@ -468,16 +468,16 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigate({ view: 'store-game', slug: game.slug })}
-                          className="text-left text-base font-semibold text-white hover:text-[#66c0f4] transition-colors cursor-pointer"
+                          className="text-left text-base font-semibold text-white hover:text-[#f4cc66] transition-colors cursor-pointer"
                         >
                           {game.title}
                         </button>
-                        <p className="mt-1 text-xs text-[#9eb2c4] line-clamp-2 leading-relaxed">
+                        <p className="mt-1 text-xs text-[#c2b8a0] line-clamp-2 leading-relaxed">
                           {game.tagline}
                         </p>
 
                         <div className="mt-2.5 flex items-center gap-2 text-[11px]">
-                          <span className="text-[#66c0f4] font-semibold">
+                          <span className="text-[#f4cc66] font-semibold">
                             {game.reviewSummary}
                           </span>
                           <span className="text-[#6d7f90]">
@@ -489,7 +489,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                           {game.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
-                              className="px-1.5 py-0.5 text-[10.5px] bg-[#213345] text-[#8dbad8] rounded-[2px]"
+                              className="px-1.5 py-0.5 text-[10.5px] bg-[#1f4234] text-[#c3b9a2] rounded-[2px]"
                             >
                               {tag}
                             </span>
@@ -497,10 +497,10 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                         </div>
                       </div>
 
-                      <div className="pt-2.5 border-t border-[#223447] flex items-center justify-between gap-2">
+                      <div className="pt-2.5 border-t border-[#204335] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
                           <Monitor className="w-3.5 h-3.5 text-[#7c94a8]" />
-                          <div className="flex items-center bg-[#0d1620] rounded-[2px] overflow-hidden">
+                          <div className="flex items-center bg-[#0c1e17] rounded-[2px] overflow-hidden">
                             <span className="px-1.5 py-0.5 bg-[#4c6b22] text-[#beee11] font-bold text-xs">
                               -{game.discountPercent}%
                             </span>
@@ -517,9 +517,9 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                             onClick={() =>
                               onNavigate({ view: 'library-game', slug: game.slug })
                             }
-                            className="px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#2a475e] hover:bg-[#386080] text-white cursor-pointer"
+                            className="px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#285946] hover:bg-[#357a5e] text-white cursor-pointer"
                           >
-                            Library
+                            Stocking
                           </button>
                         ) : (
                           <button
@@ -527,7 +527,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                             onClick={() => onClaimGame(game.slug)}
                             className="px-2.5 py-1 rounded-[2px] text-xs font-bold steam-btn-store-green cursor-pointer"
                           >
-                            Add Free
+                            Put in Stocking
                           </button>
                         )}
                       </div>

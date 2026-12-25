@@ -82,7 +82,7 @@ function computeArchetype(
       title: 'Architect of Overnight Holiday Gifts',
       loreQuote:
         '"I\'ve never heard of these companies, but it is all my fault—now I can conduct business!"',
-      accent: '#66c0f4',
+      accent: '#f4cc66',
       emoji: '🧙‍♂️',
     };
   }
@@ -94,7 +94,7 @@ function computeArchetype(
       title: 'Freshly Unwrapped Raid Starter',
       loreQuote:
         '"Is today a chores day or a games day? Every day is gaming day."',
-      accent: '#66c0f4',
+      accent: '#f4cc66',
       emoji: '🎁',
     };
   }
@@ -205,7 +205,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
       `🎄 **2026 HOLIDAY WRAPPED — ${state.profileName}** 🎄`,
       `**Archetype:** ${archetype.emoji} **${archetype.name}** — *${archetype.title}*`,
       `> ${archetype.loreQuote}`,
-      `🏆 **Trophies:** ${unlockedCount}/${totalAch} | 🎁 **Library:** ${state.claimedSlugs.length}/${totalGames} | ⏱️ **Launcher Time:** ${formatPlaytime(totalPlaytimeSec)}`,
+      `🏆 **Trophies:** ${unlockedCount}/${totalAch} | 🎁 **Stocking:** ${state.claimedSlugs.length}/${totalGames} | ⏱️ **Launcher Time:** ${formatPlaytime(totalPlaytimeSec)}`,
       ``,
       `🔥 **Ashfall:** ${formatAshfallCycle(snapshot.ashfall.level)} · Clues ${snapshot.ashfall.cluesCount}/3 · Fiend ${snapshot.ashfall.fiend ? 'Slain' : 'Unbroken'} · Vigils ${snapshot.ashfall.bestVigils}`,
       `🐾 **Cloverbrook Pack:** ${snapshot.cloverbrook.dogsRescued} Dogs Rescued · Museum ${snapshot.cloverbrook.donatedCount} · Bridge ${snapshot.cloverbrook.bridgeRepaired ? 'Repaired' : 'Out'}`,
@@ -245,8 +245,8 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
 
     // Background gradient
     const bg = ctx.createLinearGradient(0, 0, 1200, 675);
-    bg.addColorStop(0, '#0c1826');
-    bg.addColorStop(0.5, '#172b40');
+    bg.addColorStop(0, '#0c241a');
+    bg.addColorStop(0.5, '#163d2d');
     bg.addColorStop(1, '#11221d');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 1200, 675);
@@ -263,7 +263,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
     // Header badge
     ctx.fillStyle = '#beee11';
     ctx.font = 'bold 20px "Segoe UI", sans-serif';
-    ctx.fillText('STEAM WINTER SALE 2026 · GAMING GROUP WRAPPED', 64, 86);
+    ctx.fillText('STEAMED COCOA WINTER SALE 2026 · GAMING GROUP WRAPPED', 64, 86);
 
     // Recipient + Archetype
     ctx.fillStyle = '#ffffff';
@@ -288,7 +288,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
       const x = 64 + idx * 365;
       ctx.fillStyle = 'rgba(15, 25, 36, 0.85)';
       ctx.fillRect(x, 264, 340, 56);
-      ctx.strokeStyle = '#3a688d';
+      ctx.strokeStyle = '#378666';
       ctx.lineWidth = 2;
       ctx.strokeRect(x, 264, 340, 56);
       ctx.fillStyle = '#ffd166';
@@ -343,12 +343,12 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
       ctx.font = '18px "Segoe UI", sans-serif';
       ctx.fillText(c.line1, x + 20, y + 64);
 
-      ctx.fillStyle = '#9eb6ca';
+      ctx.fillStyle = '#c4bba3';
       ctx.font = '17px "Segoe UI", sans-serif';
       ctx.fillText(c.line2, x + 20, y + 90);
     });
 
-    ctx.fillStyle = '#8fa8be';
+    ctx.fillStyle = '#baae93';
     ctx.font = '16px "Segoe UI", sans-serif';
     ctx.fillText(
       'Christmas 2026 Gaming Group Showcase · Certified Noice',
@@ -371,16 +371,16 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="wrapped-modal-title"
-        className="w-full max-w-2xl bg-gradient-to-b from-[#162436] via-[#18222e] to-[#121922] border border-[#ffd166]/60 rounded-sm shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden text-[#c7d5e0] my-auto"
+        className="w-full max-w-2xl bg-gradient-to-b from-[#153327] via-[#172c23] to-[#11211a] border border-[#ffd166]/60 rounded-sm shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden text-[#c7d5e0] my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Festive Header */}
-        <div className="bg-gradient-to-r from-[#1f3b54] via-[#274c3c] to-[#1f3b54] border-b border-[#ffd166]/35 px-5 py-4 flex items-center justify-between gap-3">
+        <div className="bg-gradient-to-r from-[#1d503c] via-[#274c3c] to-[#1d503c] border-b border-[#ffd166]/35 px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-5 h-5 text-[#ffd166]" />
             <div>
               <div className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#beee11]">
-                Steam Winter Sale 2026 · Personal Recap
+                Steamed Cocoa Winter Sale 2026 · Personal Recap
               </div>
               <h2
                 id="wrapped-modal-title"
@@ -402,7 +402,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
 
         <div className="p-5 sm:p-6 space-y-5">
           {/* Archetype Showcase */}
-          <div className="bg-[#0f1822] border border-[#2c445c] rounded-sm p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="bg-[#0e2019] border border-[#2a5745] rounded-sm p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div
               className="w-14 h-14 rounded-sm flex items-center justify-center text-3xl shrink-0 border"
               style={{
@@ -422,7 +422,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
               <div className="text-lg font-bold text-white mt-0.5">
                 {archetype.title}
               </div>
-              <p className="mt-1 text-xs italic text-[#9eb6ca] leading-relaxed">
+              <p className="mt-1 text-xs italic text-[#c4bba3] leading-relaxed">
                 {archetype.loreQuote}
               </p>
             </div>
@@ -430,7 +430,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
 
           {/* Summary Bar */}
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="bg-[#121c27] border border-[#26384c] rounded-sm p-3">
+            <div className="bg-[#11251d] border border-[#24483a] rounded-sm p-3">
               <div className="text-[10.5px] uppercase tracking-wider text-[#7f96ab] font-bold flex items-center justify-center gap-1">
                 <Trophy className="w-3.5 h-3.5 text-[#ffd166]" />
                 Trophies
@@ -439,16 +439,16 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
                 {unlockedCount} / {totalAch}
               </div>
             </div>
-            <div className="bg-[#121c27] border border-[#26384c] rounded-sm p-3">
+            <div className="bg-[#11251d] border border-[#24483a] rounded-sm p-3">
               <div className="text-[10.5px] uppercase tracking-wider text-[#7f96ab] font-bold flex items-center justify-center gap-1">
-                <Gamepad2 className="w-3.5 h-3.5 text-[#66c0f4]" />
+                <Gamepad2 className="w-3.5 h-3.5 text-[#f4cc66]" />
                 Claimed
               </div>
               <div className="text-lg font-black text-white mt-0.5">
                 {state.claimedSlugs.length} / {totalGames}
               </div>
             </div>
-            <div className="bg-[#121c27] border border-[#26384c] rounded-sm p-3">
+            <div className="bg-[#11251d] border border-[#24483a] rounded-sm p-3">
               <div className="text-[10.5px] uppercase tracking-wider text-[#7f96ab] font-bold flex items-center justify-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-[#beee11]" />
                 Play Time
@@ -461,7 +461,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
 
           {/* 4-Game Cross-Save Breakdown */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="bg-[#141d28] border border-[#e08b46]/45 rounded-sm p-3.5">
+            <div className="bg-[#13261e] border border-[#e08b46]/45 rounded-sm p-3.5">
               <div className="font-bold text-[#e08b46]">Ashfall: St. Jude Parish</div>
               <div className="mt-1 text-[#d7e5f2]">
                 Cycle {formatAshfallCycle(snapshot.ashfall.level)} · Clues {snapshot.ashfall.cluesCount}/3 ·{' '}
@@ -475,7 +475,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#141d28] border border-[#8ed629]/45 rounded-sm p-3.5">
+            <div className="bg-[#13261e] border border-[#8ed629]/45 rounded-sm p-3.5">
               <div className="font-bold text-[#8ed629]">Cloverbrook Pack</div>
               <div className="mt-1 text-[#d7e5f2]">
                 {snapshot.cloverbrook.dogsRescued} Dogs Rescued · Museum{' '}
@@ -488,7 +488,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#141d28] border border-[#f4a261]/45 rounded-sm p-3.5">
+            <div className="bg-[#13261e] border border-[#f4a261]/45 rounded-sm p-3.5">
               <div className="font-bold text-[#f4a261]">Smush Island</div>
               <div className="mt-1 text-[#d7e5f2]">
                 {snapshot.smush.bells.toLocaleString()} Bells · Museum{' '}
@@ -500,7 +500,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#141d28] border border-[#e04836]/45 rounded-sm p-3.5">
+            <div className="bg-[#13261e] border border-[#e04836]/45 rounded-sm p-3.5">
               <div className="font-bold text-[#e04836]">Sickleclaw</div>
               <div className="mt-1 text-[#d7e5f2]">
                 {snapshot.sickleclaw.kills.toLocaleString()} Total Kills ·{' '}
@@ -518,7 +518,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
             <button
               type="button"
               onClick={handleCopyDiscord}
-              className="px-4 py-2 rounded-sm text-xs font-bold bg-[#5865F2] hover:bg-[#4752C4] text-white flex items-center gap-2 cursor-pointer shadow"
+              className="px-4 py-2 rounded-sm text-xs font-bold bg-[#f2c658] hover:bg-[#e7be55] text-[#2a1a08] flex items-center gap-2 cursor-pointer shadow"
             >
               {copied ? (
                 <>
