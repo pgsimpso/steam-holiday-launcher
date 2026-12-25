@@ -151,11 +151,11 @@
     },
     {
       "id": "ash-act-2",
-      "date": "Dec 22, 2026",
+      "date": "Dec 24, 2026",
       "author": "North Pole Dev Co.",
       "type": "milestone",
-      "title": "Dual Trailer Showdown: Claude Code vs. Codex CLI",
-      "detail": "Both Claude Code (Opus 5.6) and Codex CLI (GPT-6.3-Astra) directed custom trailers on the Store Page—watch both in the carousel and pick your favorite!"
+      "title": "Official Director's Cut Trailer Live",
+      "detail": "Watch the 36-second St. Jude Parish trailer right on the Store Page—real gameplay, live combat audio, and zero HUD clutter."
     }
   ],
   "controls": [
@@ -179,20 +179,8 @@
     "mainCapsule": "games/ashfall/main-capsule.png",
     "smallCapsule": "games/ashfall/small-capsule.png",
     "icon": "games/ashfall/icon.png",
-    "trailer": "games/ashfall/trailer-claude.mp4",
-    "trailerPoster": "games/ashfall/trailer-claude-poster.jpg",
-    "trailers": [
-      {
-        "src": "games/ashfall/trailer-claude.mp4",
-        "poster": "games/ashfall/trailer-claude-poster.jpg",
-        "label": "Trailer — Claude (Opus 5.6)"
-      },
-      {
-        "src": "games/ashfall/trailer-codex.mp4",
-        "poster": "games/ashfall/trailer-codex-poster.jpg",
-        "label": "Trailer — Codex (GPT-6.3-Astra)"
-      }
-    ],
+    "trailer": "games/ashfall/trailer.mp4",
+    "trailerPoster": "games/ashfall/trailer-poster.jpg",
     "screenshots": [
       "games/ashfall/screenshots/01.png",
       "games/ashfall/screenshots/02.png",
