@@ -80,7 +80,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
               onClick={() => setSearchQuery('')}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              Your Store
+              Gift Shop
             </button>
             <button
               type="button"
@@ -105,7 +105,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
               onClick={() => onNavigate({ view: 'library-home' })}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              In Library ({claimedSlugs.length}/{games.length})
+              In Stocking ({claimedSlugs.length}/{games.length})
             </button>
           </div>
 
@@ -202,7 +202,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                   />
                   {claimedSlugs.includes(featuredGame.slug) && (
                     <div className="absolute top-3 left-0 bg-[#66c0f4] text-[#0e1b26] text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 shadow">
-                      IN LIBRARY
+                      IN STOCKING
                     </div>
                   )}
                 </button>
@@ -245,7 +245,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     <div className="mt-4">
                       <div className="text-[15px] text-white font-medium">
                         {claimedSlugs.includes(featuredGame.slug)
-                          ? 'In Your Library'
+                          ? 'In Your Stocking'
                           : 'Now Available — Holiday Gift'}
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-2">
@@ -288,7 +288,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                           className="px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#2a475e] hover:bg-[#366080] text-[#d7eeff] flex items-center gap-1.5 cursor-pointer"
                         >
                           <Library className="w-3.5 h-3.5" />
-                          In Library
+                          In Stocking
                         </button>
                       ) : (
                         <button
@@ -296,7 +296,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                           onClick={() => onClaimGame(featuredGame.slug)}
                           className="px-3 py-1.5 rounded-sm text-xs font-bold steam-btn-store-green cursor-pointer"
                         >
-                          Add to Library
+                          Put in Stocking
                         </button>
                       )}
                       <button
@@ -399,7 +399,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                   className="px-5 py-2.5 rounded-sm text-sm font-bold steam-btn-play text-white flex items-center gap-2 cursor-pointer"
                 >
                   <Library className="w-4 h-4" />
-                  All Claimed — Open Library
+                  All Claimed — Open Stocking
                 </button>
               ) : (
                 <button
@@ -458,7 +458,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                       />
                       {isClaimed && (
                         <span className="absolute top-2.5 left-0 bg-[#66c0f4] text-[#0e1b26] text-[10.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 shadow">
-                          IN LIBRARY
+                          IN STOCKING
                         </span>
                       )}
                     </button>
@@ -519,7 +519,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                             }
                             className="px-2.5 py-1 rounded-[2px] text-xs font-semibold bg-[#2a475e] hover:bg-[#386080] text-white cursor-pointer"
                           >
-                            Library
+                            Stocking
                           </button>
                         ) : (
                           <button
@@ -527,7 +527,7 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                             onClick={() => onClaimGame(game.slug)}
                             className="px-2.5 py-1 rounded-[2px] text-xs font-bold steam-btn-store-green cursor-pointer"
                           >
-                            Add Free
+                            Put in Stocking
                           </button>
                         )}
                       </div>

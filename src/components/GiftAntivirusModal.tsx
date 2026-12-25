@@ -232,7 +232,7 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
                 Now You Can Conduct Business!
               </h3>
               <p className="mt-1 text-xs text-[#c7dff2]">
-                Adding all {totalGames} Holiday Collection titles to {profileName}&apos;s Library...
+                Adding all {totalGames} Holiday Collection titles to {profileName}&apos;s Stocking...
               </p>
             </div>
           </div>

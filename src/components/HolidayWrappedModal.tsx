@@ -205,7 +205,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
       `🎄 **2026 HOLIDAY WRAPPED — ${state.profileName}** 🎄`,
       `**Archetype:** ${archetype.emoji} **${archetype.name}** — *${archetype.title}*`,
       `> ${archetype.loreQuote}`,
-      `🏆 **Trophies:** ${unlockedCount}/${totalAch} | 🎁 **Library:** ${state.claimedSlugs.length}/${totalGames} | ⏱️ **Launcher Time:** ${formatPlaytime(totalPlaytimeSec)}`,
+      `🏆 **Trophies:** ${unlockedCount}/${totalAch} | 🎁 **Stocking:** ${state.claimedSlugs.length}/${totalGames} | ⏱️ **Launcher Time:** ${formatPlaytime(totalPlaytimeSec)}`,
       ``,
       `🔥 **Ashfall:** ${formatAshfallCycle(snapshot.ashfall.level)} · Clues ${snapshot.ashfall.cluesCount}/3 · Fiend ${snapshot.ashfall.fiend ? 'Slain' : 'Unbroken'} · Vigils ${snapshot.ashfall.bestVigils}`,
       `🐾 **Cloverbrook Pack:** ${snapshot.cloverbrook.dogsRescued} Dogs Rescued · Museum ${snapshot.cloverbrook.donatedCount} · Bridge ${snapshot.cloverbrook.bridgeRepaired ? 'Repaired' : 'Out'}`,
@@ -263,7 +263,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
     // Header badge
     ctx.fillStyle = '#beee11';
     ctx.font = 'bold 20px "Segoe UI", sans-serif';
-    ctx.fillText('NOT-REALLY-STEAM WINTER SALE 2026 · GAMING GROUP WRAPPED', 64, 86);
+    ctx.fillText('STEAMED COCOA WINTER SALE 2026 · GAMING GROUP WRAPPED', 64, 86);
 
     // Recipient + Archetype
     ctx.fillStyle = '#ffffff';
@@ -380,7 +380,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
             <Sparkles className="w-5 h-5 text-[#ffd166]" />
             <div>
               <div className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#beee11]">
-                Not-Really-Steam Winter Sale 2026 · Personal Recap
+                Steamed Cocoa Winter Sale 2026 · Personal Recap
               </div>
               <h2
                 id="wrapped-modal-title"

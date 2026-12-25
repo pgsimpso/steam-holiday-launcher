@@ -236,7 +236,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           type="button"
           onClick={onCloseMobileSidebar}
           className="md:hidden p-1.5 rounded bg-[#252b35] text-[#c7d5e0]"
-          aria-label="Close Library sidebar"
+          aria-label="Close Stocking sidebar"
         >
           <X className="w-4 h-4" />
         </button>
@@ -390,7 +390,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <Gift className="w-8 h-8 text-[#ffd166]" />
                 </div>
                 <h1 className="text-2xl font-bold text-white">
-                  Your Pretend Holiday Library Is Waiting!
+                  Your Stocking Is Waiting!
                 </h1>
                 <p className="mt-2.5 text-sm text-[#a6b5c4] max-w-md mx-auto leading-relaxed">
                   You haven&apos;t claimed your Christmas games yet. Head over to the{' '}

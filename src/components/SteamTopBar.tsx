@@ -98,16 +98,13 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               onClick={() => setOpenMenu(openMenu === 'steam' ? null : 'steam')}
               className="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[#2a313c] hover:text-white transition-colors"
             >
-              <svg className="w-3.5 h-3.5 text-[#c7d5e0]" viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="28" fill="#2c3543" />
-                <circle cx="43.5" cy="23.5" r="9.5" stroke="currentColor" strokeWidth="4" />
-                <circle cx="43.5" cy="23.5" r="4.3" fill="currentColor" />
-                <circle cx="24" cy="43" r="6.5" stroke="currentColor" strokeWidth="3.5" />
-                <circle cx="24" cy="43" r="3" fill="currentColor" />
-                <line x1="36" y1="29.5" x2="28" y2="38" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-                <line x1="6" y1="35" x2="21" y2="42" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+              <svg className="w-4 h-4" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M22 18c-5-5 5-8 0-14M36 18c-5-5 5-8 0-14" stroke="#fff5f0" strokeWidth="4" strokeLinecap="round" />
+                <path d="M46 30h5a8 8 0 0 1 0 18h-5" stroke="#e63946" strokeWidth="5" />
+                <path d="M10 24h38v24a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#e63946" />
+                <path d="M10 24h38v6H10z" fill="#fff5f0" />
               </svg>
-              <span className="font-medium text-[#c7d5e0]">Steam</span>
+              <span className="font-bold text-[#fff5f0]">{siteConfig.brandTitle}</span>
             </button>
             {openMenu === 'steam' && (
               <div className="absolute left-0 top-full mt-0.5 w-52 bg-[#232730] border border-[#3a414f] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
@@ -143,7 +140,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   className="w-full text-left px-3 py-1.5 hover:bg-[#57292c] hover:text-white flex items-center gap-2 text-[#e09a9e]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Reset Gift &amp; Library State
+                  Reset Gifts &amp; Stocking
                 </button>
               </div>
             )}
@@ -168,7 +165,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   }}
                   className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white"
                 >
-                  Winter Sale Storefront
+                  Gift Shop
                 </button>
                 <button
                   type="button"
@@ -178,7 +175,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   }}
                   className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white"
                 >
-                  Game Library ({claimedCount})
+                  My Stocking ({claimedCount})
                 </button>
               </div>
             )}
@@ -215,7 +212,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   }}
                   className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white"
                 >
-                  View Games Library
+                  View My Stocking
                 </button>
               </div>
             )}
@@ -240,7 +237,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               type="button"
               onClick={onOpenMobileSidebar}
               className="md:hidden p-1.5 rounded bg-[#232832] text-[#c7d5e0] hover:text-white"
-              aria-label="Open Library sidebar"
+              aria-label="Open Stocking sidebar"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -281,13 +278,13 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate({ view: 'store-home' })}
-              className={`relative h-full flex items-center text-[15px] md:text-[17px] font-bold tracking-[0.06em] uppercase transition-colors ${
+              className={`relative h-full flex items-center text-[13px] sm:text-[15px] md:text-[17px] font-bold tracking-[0.06em] uppercase transition-colors ${
                 isStore
                   ? 'text-[#1a9fff] drop-shadow-[0_0_8px_rgba(26,159,255,0.35)]'
                   : 'text-[#dcdedf] hover:text-white'
               }`}
             >
-              STORE
+              <span className="hidden sm:inline whitespace-pre">GIFT </span>SHOP
               {isStore && (
                 <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1a9fff] rounded-t" />
               )}
@@ -296,13 +293,13 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate({ view: 'library-home' })}
-              className={`relative h-full flex items-center gap-2 text-[15px] md:text-[17px] font-bold tracking-[0.06em] uppercase transition-colors ${
+              className={`relative h-full flex items-center gap-2 text-[13px] sm:text-[15px] md:text-[17px] font-bold tracking-[0.06em] uppercase transition-colors ${
                 isLibrary
                   ? 'text-[#1a9fff] drop-shadow-[0_0_8px_rgba(26,159,255,0.35)]'
                   : 'text-[#dcdedf] hover:text-white'
               }`}
             >
-              <span>LIBRARY</span>
+              <span>STOCKING</span>
               <span
                 className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-sm leading-none ${
                   claimedCount > 0
@@ -394,7 +391,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   </>
                 ) : (
                   <p className="text-xs text-[#9cb0c2]">
-                    You&apos;ve claimed every game in the Holiday Collection! Head to your Library
+                    You&apos;ve claimed every game in the Holiday Collection! Head to your Stocking
                     to install and play.
                   </p>
                 )}

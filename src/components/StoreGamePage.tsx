@@ -133,7 +133,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 className="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#2a475e] hover:bg-[#3a6282] text-[#66c0f4] hover:text-white flex items-center gap-1.5 cursor-pointer"
               >
                 <Library className="w-3.5 h-3.5" />
-                View in Library
+                View in Stocking
               </button>
             ) : (
               <button
@@ -339,10 +339,10 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 <div>
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#beee11]">
                     <Check className="w-4 h-4" />
-                    In Your Pretend Library
+                    In Your Stocking
                   </div>
                   <h2 className="text-lg font-semibold text-white mt-0.5">
-                    {game.title} is already in your Library
+                    {game.title} is already in your Stocking
                   </h2>
                 </div>
                 <button
@@ -351,7 +351,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                   className="px-5 py-2.5 rounded-sm text-sm font-bold steam-btn-play text-white flex items-center gap-2 cursor-pointer"
                 >
                   <Gamepad2 className="w-4 h-4" />
-                  Go to Library
+                  Go to Stocking
                 </button>
               </div>
             ) : (
@@ -385,7 +385,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                       onClick={() => onClaimGame(game.slug)}
                       className="ml-1 px-5 py-2 rounded-[2px] text-sm font-bold steam-btn-store-green cursor-pointer"
                     >
-                      Add to Library
+                      Put in Stocking
                     </button>
                   </div>
                 </div>

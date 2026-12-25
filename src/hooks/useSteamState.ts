@@ -338,7 +338,7 @@ export function useSteamState(games: GameManifest[]) {
         if (prev.claimedSlugs.includes(slug)) return prev;
         return { ...prev, claimedSlugs: [...prev.claimedSlugs, slug] };
       });
-      if (game) showToast(`Added "${game.title}" to your pretend Library!`);
+      if (game) showToast(`Put "${game.title}" in your Stocking!`);
     },
     [games, showToast],
   );
@@ -466,7 +466,7 @@ export function useSteamState(games: GameManifest[]) {
     setDownloadQueue([]);
     const fresh = createDefaultState();
     setState(fresh);
-    showToast('Reset Winter Sale & Library state.');
+    showToast('Reset gifts and Stocking.');
   }, [showToast]);
 
   return {

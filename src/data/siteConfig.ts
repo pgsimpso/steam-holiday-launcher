@@ -18,10 +18,10 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  brandTitle: 'STEAM',
+  brandTitle: 'Steamed Cocoa',
   studioName: 'North Pole Dev Co.',
   saleBadge: 'WINTER SALE 2026 · GAMING GROUP EDITION',
-  saleTitle: 'THE 2026 HOLIDAY WINTER SALE',
+  saleTitle: 'THE STEAMED COCOA WINTER SALE',
   saleDates: 'DECEMBER 23 — JANUARY 5',
   saleSubtitle:
     'Four handcrafted worlds built for the gaming group — 100% OFF forever, zero chores required, and thank you for not poisoning the cookies this year.',
@@ -32,8 +32,8 @@ export const siteConfig: SiteConfig = {
   walletBalance: '$0.00',
   giftNoteHeading: 'Merry Christmas!',
   giftNoteBody:
-    'Is today a chores day or a games day? Grateful to have this lil gaming group—welcome to your personal pretend Winter Sale! Browse the trailers, read the suspiciously specific archetype reviews, unwrap the bundle, and jump straight into your Library.',
-  parodyRibbon: 'Holiday parody, not the real Steam. Nothing is added to your Steam account.',
+    'Is today a chores day or a games day? Grateful to have this lil gaming group—welcome to your personal pretend Winter Sale! Browse the trailers, read the suspiciously specific archetype reviews, unwrap the bundle, and jump straight into your Stocking.',
+  parodyRibbon: 'Steamed Cocoa is a holiday parody, not the real Steam. Nothing is added to your Steam account.',
   parodyClaimNote:
     'Just for fun: this stays on this page, in your browser. Your real Steam account is never touched.',
 };
