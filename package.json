@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "capture-game": "node scripts/capture-game.mjs",
     "compose-assets": "node scripts/compose-assets.mjs",
+    "compose-share-image": "node scripts/compose-share-image.mjs",
     "produce-trailer": "node scripts/produce-trailer.mjs",
     "validate-game": "node scripts/validate-game.mjs",
     "validate-all": "node scripts/validate-game.mjs --all"

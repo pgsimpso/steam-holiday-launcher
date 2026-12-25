@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
     'Claim all four custom-built worlds in one click—Souls-like arson mysteries, cozy HD-2D dog rescues, needle-felted pugs, and prehistoric carnage. Now you can conduct business!',
   defaultProfileName: 'Party Member',
   walletBalance: '$0.00',
-  giftNoteHeading: 'Merry Christmas, Raiders!',
+  giftNoteHeading: 'Merry Christmas!',
   giftNoteBody:
     'Is today a chores day or a games day? Grateful to have this lil gaming group—welcome to your personal Steam Winter Sale! Browse the trailers, read the suspiciously specific archetype reviews, unwrap the bundle, and jump straight into your Library.',
 };
