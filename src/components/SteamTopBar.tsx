@@ -86,17 +86,17 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
   return (
     <header
       ref={menuBarRef}
-      className="sticky top-0 z-40 select-none bg-[#171a21] border-b border-[#0d1016] shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+      className="sticky top-0 z-40 select-none bg-[#3c1419] border-b border-[#2a0e12] shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
     >
       {/* Classic Desktop Steam Menu Strip */}
-      <div className="hidden md:flex items-center justify-between px-3 h-7 text-[11.5px] text-[#8b929a] border-b border-[#1f242e]">
+      <div className="hidden md:flex items-center justify-between px-3 h-7 text-[11.5px] text-[#8b929a] border-b border-[#4e1a21]">
         <div className="flex items-center gap-0.5">
           {/* Steam Menu */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'steam' ? null : 'steam')}
-              className="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[#2a313c] hover:text-white transition-colors"
+              className="flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-[#63212a] hover:text-white transition-colors"
             >
               <svg className="w-4 h-4" viewBox="0 0 64 64" fill="none" aria-hidden="true">
                 <path d="M22 18c-5-5 5-8 0-14M36 18c-5-5 5-8 0-14" stroke="#fff5f0" strokeWidth="4" strokeLinecap="round" />
@@ -107,16 +107,16 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               <span className="font-bold text-[#fff5f0]">{siteConfig.brandTitle}</span>
             </button>
             {openMenu === 'steam' && (
-              <div className="absolute left-0 top-full mt-0.5 w-52 bg-[#232730] border border-[#3a414f] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
+              <div className="absolute left-0 top-full mt-0.5 w-52 bg-[#531c23] border border-[#732630] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
                 <button
                   type="button"
                   onClick={() => {
                     setOpenMenu(null);
                     setEditingName(true);
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white flex items-center gap-2"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white flex items-center gap-2"
                 >
-                  <Pencil className="w-3.5 h-3.5 text-[#66c0f4]" />
+                  <Pencil className="w-3.5 h-3.5 text-[#f4cc66]" />
                   Change Profile Name...
                 </button>
                 <button
@@ -125,12 +125,12 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                     setOpenMenu(null);
                     onToggleSnow();
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white flex items-center gap-2"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white flex items-center gap-2"
                 >
-                  <Snowflake className="w-3.5 h-3.5 text-[#66c0f4]" />
+                  <Snowflake className="w-3.5 h-3.5 text-[#f4cc66]" />
                   {snowEnabled ? 'Disable Storefront Snow' : 'Enable Storefront Snow'}
                 </button>
-                <div className="my-1 border-t border-[#343b48]" />
+                <div className="my-1 border-t border-[#732630]" />
                 <button
                   type="button"
                   onClick={() => {
@@ -151,19 +151,19 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'view' ? null : 'view')}
-              className="px-2 py-0.5 rounded hover:bg-[#2a313c] hover:text-white transition-colors"
+              className="px-2 py-0.5 rounded hover:bg-[#63212a] hover:text-white transition-colors"
             >
               View
             </button>
             {openMenu === 'view' && (
-              <div className="absolute left-0 top-full mt-0.5 w-48 bg-[#232730] border border-[#3a414f] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
+              <div className="absolute left-0 top-full mt-0.5 w-48 bg-[#531c23] border border-[#732630] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
                 <button
                   type="button"
                   onClick={() => {
                     setOpenMenu(null);
                     onNavigate({ view: 'store-home' });
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white"
                 >
                   Gift Shop
                 </button>
@@ -173,7 +173,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                     setOpenMenu(null);
                     onNavigate({ view: 'library-home' });
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white"
                 >
                   My Stocking ({claimedCount})
                 </button>
@@ -186,12 +186,12 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'games' ? null : 'games')}
-              className="px-2 py-0.5 rounded hover:bg-[#2a313c] hover:text-white transition-colors"
+              className="px-2 py-0.5 rounded hover:bg-[#63212a] hover:text-white transition-colors"
             >
               Games
             </button>
             {openMenu === 'games' && (
-              <div className="absolute left-0 top-full mt-0.5 w-56 bg-[#232730] border border-[#3a414f] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
+              <div className="absolute left-0 top-full mt-0.5 w-56 bg-[#531c23] border border-[#732630] shadow-xl py-1 z-50 text-[12px] text-[#c7d5e0]">
                 <button
                   type="button"
                   onClick={() => {
@@ -199,7 +199,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                     onClaimAll();
                     onNavigate({ view: 'library-home' });
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white flex items-center gap-2"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white flex items-center gap-2"
                 >
                   <Gift className="w-3.5 h-3.5 text-[#beee11]" />
                   Claim Holiday Bundle (100% Off)
@@ -210,7 +210,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                     setOpenMenu(null);
                     onNavigate({ view: 'library-home' });
                   }}
-                  className="w-full text-left px-3 py-1.5 hover:bg-[#3d4654] hover:text-white"
+                  className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white"
                 >
                   View My Stocking
                 </button>
@@ -222,7 +222,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
         </div>
 
         <div className="flex items-center gap-3 text-[11px] text-[#7a828c]">
-          <span className="text-[#66c0f4]/80 font-medium">{siteConfig.saleBadge}</span>
+          <span className="text-[#f4cc66]/80 font-medium">{siteConfig.saleBadge}</span>
           <span>•</span>
           <span>{siteConfig.studioName}</span>
         </div>
@@ -236,7 +236,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
             <button
               type="button"
               onClick={onOpenMobileSidebar}
-              className="md:hidden p-1.5 rounded bg-[#232832] text-[#c7d5e0] hover:text-white"
+              className="md:hidden p-1.5 rounded bg-[#551c24] text-[#c7d5e0] hover:text-white"
               aria-label="Open Stocking sidebar"
             >
               <Menu className="w-5 h-5" />
@@ -252,8 +252,8 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               title="Back"
               className={`p-1.5 rounded transition-colors ${
                 canGoBack
-                  ? 'text-[#c7d5e0] hover:text-white hover:bg-[#262c36]'
-                  : 'text-[#434a54] cursor-default'
+                  ? 'text-[#c7d5e0] hover:text-white hover:bg-[#5b1e26]'
+                  : 'text-[#732630] cursor-default'
               }`}
             >
               <ArrowLeft className="w-4 h-4" />
@@ -265,8 +265,8 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               title="Forward"
               className={`p-1.5 rounded transition-colors ${
                 canGoForward
-                  ? 'text-[#c7d5e0] hover:text-white hover:bg-[#262c36]'
-                  : 'text-[#434a54] cursor-default'
+                  ? 'text-[#c7d5e0] hover:text-white hover:bg-[#5b1e26]'
+                  : 'text-[#732630] cursor-default'
               }`}
             >
               <ArrowRight className="w-4 h-4" />
@@ -280,13 +280,13 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               onClick={() => onNavigate({ view: 'store-home' })}
               className={`relative h-full flex items-center text-[13px] sm:text-[15px] md:text-[17px] font-bold tracking-[0.06em] uppercase transition-colors ${
                 isStore
-                  ? 'text-[#1a9fff] drop-shadow-[0_0_8px_rgba(26,159,255,0.35)]'
+                  ? 'text-[#ffc83d] drop-shadow-[0_0_8px_rgba(255,200,61,0.35)]'
                   : 'text-[#dcdedf] hover:text-white'
               }`}
             >
               <span className="hidden sm:inline whitespace-pre">GIFT </span>SHOP
               {isStore && (
-                <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1a9fff] rounded-t" />
+                <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#ffc83d] rounded-t" />
               )}
             </button>
 
@@ -295,7 +295,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               onClick={() => onNavigate({ view: 'library-home' })}
               className={`relative h-full flex items-center gap-2 text-[13px] sm:text-[15px] md:text-[17px] font-bold tracking-[0.06em] uppercase transition-colors ${
                 isLibrary
-                  ? 'text-[#1a9fff] drop-shadow-[0_0_8px_rgba(26,159,255,0.35)]'
+                  ? 'text-[#ffc83d] drop-shadow-[0_0_8px_rgba(255,200,61,0.35)]'
                   : 'text-[#dcdedf] hover:text-white'
               }`}
             >
@@ -303,14 +303,14 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               <span
                 className={`text-[11px] font-semibold px-1.5 py-0.5 rounded-sm leading-none ${
                   claimedCount > 0
-                    ? 'bg-[#2a475e] text-[#66c0f4]'
-                    : 'bg-[#232830] text-[#7a828c]'
+                    ? 'bg-[#732630] text-[#f4cc66]'
+                    : 'bg-[#531c23] text-[#7a828c]'
                 }`}
               >
                 {claimedCount}/{totalCount}
               </span>
               {isLibrary && (
-                <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1a9fff] rounded-t" />
+                <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#ffc83d] rounded-t" />
               )}
             </button>
           </nav>
@@ -325,8 +325,8 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
             title={snowEnabled ? 'Turn off snowfall' : 'Turn on snowfall'}
             className={`p-1.5 rounded transition-colors ${
               snowEnabled
-                ? 'bg-[#1f3b54] text-[#8cd4ff] hover:bg-[#274b6b]'
-                : 'bg-[#222731] text-[#6e7782] hover:text-[#c7d5e0]'
+                ? 'bg-[#6f252f] text-[#ffde8c] hover:bg-[#732630]'
+                : 'bg-[#531c23] text-[#6e7782] hover:text-[#c7d5e0]'
             }`}
           >
             <Snowflake className="w-4 h-4" />
@@ -341,20 +341,20 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               className={`relative p-1.5 rounded transition-colors ${
                 unclaimedCount > 0
                   ? 'bg-[#4c6b22] text-[#beee11] hover:bg-[#5c8229]'
-                  : 'bg-[#222731] text-[#8f98a0] hover:text-white'
+                  : 'bg-[#531c23] text-[#8f98a0] hover:text-white'
               }`}
             >
               <Bell className="w-4 h-4" />
               {unclaimedCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#beee11] text-[#171a21] text-[10px] font-extrabold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#beee11] text-[#3c1419] text-[10px] font-extrabold flex items-center justify-center">
                   {unclaimedCount}
                 </span>
               )}
             </button>
 
             {showNotif && (
-              <div className="absolute right-0 top-full mt-2 w-72 bg-[#232730] border border-[#3d4654] shadow-2xl rounded-sm p-3 z-50">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#66c0f4] mb-2">
+              <div className="absolute right-0 top-full mt-2 w-72 bg-[#531c23] border border-[#732630] shadow-2xl rounded-sm p-3 z-50">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f4cc66] mb-2">
                   <Gift className="w-4 h-4 text-[#beee11]" />
                   Holiday Gift Notifications
                 </div>
@@ -383,14 +383,14 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                           setShowNotif(false);
                           onNavigate({ view: 'store-home' });
                         }}
-                        className="py-1.5 px-2.5 rounded-sm text-xs bg-[#2c3442] text-[#c7d5e0] hover:bg-[#384254]"
+                        className="py-1.5 px-2.5 rounded-sm text-xs bg-[#6a232d] text-[#c7d5e0] hover:bg-[#732630]"
                       >
                         Browse
                       </button>
                     </div>
                   </>
                 ) : (
-                  <p className="text-xs text-[#9cb0c2]">
+                  <p className="text-xs text-[#c1b69d]">
                     You&apos;ve claimed every game in the Holiday Collection! Head to your Stocking
                     to install and play.
                   </p>
@@ -400,8 +400,8 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
           </div>
 
           {/* Profile Pill (Editable Friend Name) */}
-          <div className="flex items-center bg-[#232832] border border-[#323a47] rounded-sm px-2 py-1 gap-2">
-            <div className="w-6 h-6 rounded-sm bg-gradient-to-br from-[#2a75a9] to-[#143757] border border-[#57cbde] flex items-center justify-center shrink-0">
+          <div className="flex items-center bg-[#551c24] border border-[#732630] rounded-sm px-2 py-1 gap-2">
+            <div className="w-6 h-6 rounded-sm bg-gradient-to-br from-[#e7be55] to-[#701a26] border border-[#e7be55] flex items-center justify-center shrink-0">
               <User className="w-3.5 h-3.5 text-[#d7f0ff]" />
             </div>
 
@@ -420,7 +420,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   onBlur={commitName}
                   autoFocus
                   maxLength={28}
-                  className="w-24 sm:w-28 bg-[#14171d] border border-[#66c0f4] text-white text-xs px-1.5 py-0.5 rounded-sm outline-none"
+                  className="w-24 sm:w-28 bg-[#361217] border border-[#f4cc66] text-white text-xs px-1.5 py-0.5 rounded-sm outline-none"
                 />
                 <button
                   type="submit"
@@ -438,7 +438,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                 className="flex items-center gap-2 text-left group"
               >
                 <div className="leading-tight">
-                  <div className="text-[12px] font-semibold text-[#57cbde] group-hover:text-white transition-colors max-w-[110px] sm:max-w-[140px] truncate">
+                  <div className="text-[12px] font-semibold text-[#e7be55] group-hover:text-white transition-colors max-w-[110px] sm:max-w-[140px] truncate">
                     {profileName}
                   </div>
                   <div className="hidden sm:block text-[10px] text-[#8f98a0]">

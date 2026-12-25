@@ -98,7 +98,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
   };
 
   return (
-    <div className="min-h-full bg-gradient-to-b from-[#1b2838] via-[#182433] to-[#131d29] text-[#c7d5e0] pb-16">
+    <div className="min-h-full bg-gradient-to-b from-[#1a352a] via-[#173026] to-[#12271f] text-[#c7d5e0] pb-16">
       <div className="max-w-[980px] mx-auto px-3 sm:px-6 pt-5">
         {/* Breadcrumb & Game Title Header */}
         <div className="text-[12px] text-[#8f98a0] flex items-center gap-1.5 mb-2 flex-wrap">
@@ -130,7 +130,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate({ view: 'library-game', slug: game.slug })}
-                className="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#2a475e] hover:bg-[#3a6282] text-[#66c0f4] hover:text-white flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#285946] hover:bg-[#377c60] text-[#f4cc66] hover:text-white flex items-center gap-1.5 cursor-pointer"
               >
                 <Library className="w-3.5 h-3.5" />
                 View in Stocking
@@ -139,7 +139,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate({ view: 'store-home' })}
-                className="px-3.5 py-1.5 rounded-[2px] text-xs bg-[#243445] hover:bg-[#314860] text-[#c7d5e0] hover:text-white cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[2px] text-xs bg-[#224235] hover:bg-[#2f5b49] text-[#c7d5e0] hover:text-white cursor-pointer"
               >
                 Back to Winter Sale
               </button>
@@ -150,10 +150,10 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
         <ComputerNotice game={game} className="mb-4" />
 
         {/* Main Hero Showcase Box (Video/Screenshots + Right Metadata Column) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.68fr_1fr] gap-4 bg-gradient-to-b from-[#0e1620] to-[#111c29] p-3 sm:p-4 rounded-sm border border-[#223548] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.68fr_1fr] gap-4 bg-gradient-to-b from-[#0d1e18] to-[#10271e] p-3 sm:p-4 rounded-sm border border-[#204436] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
           {/* Left: Media Player & Strip */}
           <div className="min-w-0">
-            <div className="relative aspect-video bg-black rounded-[2px] overflow-hidden border border-[#1d2d3e]">
+            <div className="relative aspect-video bg-black rounded-[2px] overflow-hidden border border-[#1c3b2e]">
               {activeMedia?.type === 'video' ? (
                 <div className="relative w-full h-full">
                   <video
@@ -184,7 +184,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                       </>
                     ) : (
                       <>
-                        <Volume2 className="w-3.5 h-3.5 text-[#66c0f4]" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#f4cc66]" />
                         <span>Sound On</span>
                       </>
                     )}
@@ -215,7 +215,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                       (i) => (i - 1 + mediaItems.length) % mediaItems.length,
                     )
                   }
-                  className="p-1.5 bg-[#1b2838] hover:bg-[#2a3f57] text-[#66c0f4] rounded-[2px] shrink-0 cursor-pointer"
+                  className="p-1.5 bg-[#1a352a] hover:bg-[#285342] text-[#f4cc66] rounded-[2px] shrink-0 cursor-pointer"
                   aria-label="Previous media"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -258,7 +258,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveIndex((i) => (i + 1) % mediaItems.length)}
-                  className="p-1.5 bg-[#1b2838] hover:bg-[#2a3f57] text-[#66c0f4] rounded-[2px] shrink-0 cursor-pointer"
+                  className="p-1.5 bg-[#1a352a] hover:bg-[#285342] text-[#f4cc66] rounded-[2px] shrink-0 cursor-pointer"
                   aria-label="Next media"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -270,7 +270,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
           {/* Right: Header Capsule & Metadata */}
           <div className="flex flex-col justify-between gap-3">
             <div>
-              <div className="aspect-[920/430] w-full rounded-[2px] overflow-hidden bg-[#0a1017] border border-[#24374b]">
+              <div className="aspect-[920/430] w-full rounded-[2px] overflow-hidden bg-[#091611] border border-[#224738]">
                 <img
                   src={resolveAssetUrl(game.assets.header)}
                   alt={game.title}
@@ -287,7 +287,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 <div className="grid grid-cols-[110px_1fr] gap-2">
                   <dt className="uppercase text-[#627382] font-medium">All Reviews:</dt>
                   <dd>
-                    <span className="text-[#66c0f4] font-semibold">
+                    <span className="text-[#f4cc66] font-semibold">
                       {game.reviewSummary}
                     </span>{' '}
                     <span className="text-[#627382]">
@@ -297,21 +297,21 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 </div>
                 <div className="grid grid-cols-[110px_1fr] gap-2">
                   <dt className="uppercase text-[#627382] font-medium">Release Date:</dt>
-                  <dd className="text-[#9cb1c3]">{game.releaseDate}</dd>
+                  <dd className="text-[#c1b69e]">{game.releaseDate}</dd>
                 </div>
                 <div className="grid grid-cols-[110px_1fr] gap-2">
                   <dt className="uppercase text-[#627382] font-medium">Developer:</dt>
-                  <dd className="text-[#66c0f4]">{game.developer}</dd>
+                  <dd className="text-[#f4cc66]">{game.developer}</dd>
                 </div>
                 <div className="grid grid-cols-[110px_1fr] gap-2">
                   <dt className="uppercase text-[#627382] font-medium">Publisher:</dt>
-                  <dd className="text-[#66c0f4]">{game.publisher}</dd>
+                  <dd className="text-[#f4cc66]">{game.publisher}</dd>
                 </div>
               </dl>
             </div>
 
             {/* User-Defined Tags */}
-            <div className="pt-2 border-t border-[#1e2f40]">
+            <div className="pt-2 border-t border-[#1d3d30]">
               <div className="text-[11px] text-[#627382] mb-1.5">
                 Popular user-defined tags for this product:
               </div>
@@ -319,7 +319,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 {game.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 text-[11px] bg-[#21364a] hover:bg-[#31506e] text-[#67c1f5] rounded-[2px] transition-colors"
+                    className="px-2 py-0.5 text-[11px] bg-[#1f4637] hover:bg-[#2f6851] text-[#f5cd67] rounded-[2px] transition-colors"
                   >
                     {tag}
                   </span>
@@ -335,7 +335,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
           <div className="space-y-7 min-w-0">
             {/* In-Library Banner OR 100% Off Winter Sale Purchase Box */}
             {isClaimed ? (
-              <div className="rounded-sm border border-[#4c6b22] bg-gradient-to-r from-[#243928] via-[#1c2e24] to-[#1a2936] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-md">
+              <div className="rounded-sm border border-[#4c6b22] bg-gradient-to-r from-[#243928] via-[#1c2e24] to-[#193329] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-md">
                 <div>
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#beee11]">
                     <Check className="w-4 h-4" />
@@ -355,7 +355,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="relative rounded-sm border border-[#324a62] bg-gradient-to-r from-[#283a4d] to-[#1d2d3d] p-4 sm:p-5 shadow-md">
+              <div className="relative rounded-sm border border-[#305d4b] bg-gradient-to-r from-[#26493b] to-[#1c3a2e] p-4 sm:p-5 shadow-md">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="text-[11px] uppercase tracking-wider font-bold text-[#ffd166] flex items-center gap-1.5">
@@ -366,7 +366,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                       Claim {game.title}
                     </h2>
                   </div>
-                  <Monitor className="w-5 h-5 text-[#9cb5ca]" />
+                  <Monitor className="w-5 h-5 text-[#c4baa2]" />
                 </div>
 
                 <div className="mt-4 flex justify-end">
@@ -397,13 +397,13 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
 
             {/* ABOUT THIS GAME */}
             <section>
-              <h2 className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-white pb-1.5 border-b border-[#3a688d]/60 mb-4">
+              <h2 className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-white pb-1.5 border-b border-[#378666]/60 mb-4">
                 About This Game
               </h2>
               <div className="space-y-5 text-[13.5px] leading-relaxed text-[#acb9c5]">
                 {game.aboutSections.map((sec, idx) => (
                   <div key={idx}>
-                    <h3 className="text-[15px] font-semibold text-[#66c0f4] mb-1.5">
+                    <h3 className="text-[15px] font-semibold text-[#f4cc66] mb-1.5">
                       {sec.heading}
                     </h3>
                     <p>{sec.body}</p>
@@ -421,7 +421,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
 
             {/* SYSTEM REQUIREMENTS (Fun / Joke Specs) */}
             <section>
-              <h2 className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-white pb-1.5 border-b border-[#3a688d]/60 mb-4">
+              <h2 className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-white pb-1.5 border-b border-[#378666]/60 mb-4">
                 System Requirements
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12px]">
@@ -433,9 +433,9 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 ).map(([label, spec]) => (
                   <div
                     key={label}
-                    className="bg-[#141f2c] border border-[#223447] rounded-sm p-3.5 space-y-1.5"
+                    className="bg-[#132a21] border border-[#204335] rounded-sm p-3.5 space-y-1.5"
                   >
-                    <div className="uppercase text-[11px] font-bold tracking-wider text-[#66c0f4] mb-2">
+                    <div className="uppercase text-[11px] font-bold tracking-wider text-[#f4cc66] mb-2">
                       {label}:
                     </div>
                     <p>
@@ -459,7 +459,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                       <span className="text-[#c7d5e0]">{spec.storage}</span>
                     </p>
                     {spec.additionalNotes && (
-                      <p className="pt-1 text-[#9fb5c8] italic">
+                      <p className="pt-1 text-[#c4baa3] italic">
                         <span className="text-[#6d8091] not-italic">Additional Notes: </span>
                         {spec.additionalNotes}
                       </p>
@@ -471,11 +471,11 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
 
             {/* CUSTOMER REVIEWS */}
             <section>
-              <div className="flex items-center justify-between pb-1.5 border-b border-[#3a688d]/60 mb-4">
+              <div className="flex items-center justify-between pb-1.5 border-b border-[#378666]/60 mb-4">
                 <h2 className="text-[13.5px] font-semibold uppercase tracking-[0.12em] text-white">
                   Customer Reviews
                 </h2>
-                <span className="text-xs text-[#66c0f4] font-semibold">
+                <span className="text-xs text-[#f4cc66] font-semibold">
                   {game.reviewSummary} ({game.positivePercent}%)
                 </span>
               </div>
@@ -487,7 +487,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                   return (
                     <article
                       key={rev.id}
-                      className="bg-[#16202d] border border-[#233447] rounded-sm p-4 grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-4"
+                      className="bg-[#152b22] border border-[#214336] rounded-sm p-4 grid grid-cols-1 sm:grid-cols-[175px_1fr] gap-4"
                     >
                       {/* Reviewer Author Info */}
                       <div className="flex sm:flex-col items-center sm:items-start gap-2.5">
@@ -509,11 +509,11 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
 
                       {/* Review Body */}
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2.5 bg-[#121a24] p-2 rounded-[2px] mb-2.5">
+                        <div className="flex items-center gap-2.5 bg-[#11221b] p-2 rounded-[2px] mb-2.5">
                           <span
                             className={`w-8 h-8 rounded-[2px] flex items-center justify-center shrink-0 ${
                               rev.recommended
-                                ? 'bg-[#1e4a70] text-[#66c0f4]'
+                                ? 'bg-[#22654a] text-[#f4cc66]'
                                 : 'bg-[#4a1e24] text-[#ff6b6b]'
                             }`}
                           >
@@ -537,7 +537,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                           {rev.body}
                         </p>
 
-                        <div className="mt-3 pt-2.5 border-t border-[#223447] flex items-center gap-2 flex-wrap text-[11px] text-[#8091a2]">
+                        <div className="mt-3 pt-2.5 border-t border-[#204335] flex items-center gap-2 flex-wrap text-[11px] text-[#8091a2]">
                           <span>Was this review helpful?</span>
                           <button
                             type="button"
@@ -546,8 +546,8 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                             }
                             className={`px-2 py-0.5 rounded-[2px] inline-flex items-center gap-1 cursor-pointer transition-colors ${
                               helpfulActive
-                                ? 'bg-[#66c0f4] text-[#141c26] font-semibold'
-                                : 'bg-[#21364a] text-[#66c0f4] hover:bg-[#2d4a66]'
+                                ? 'bg-[#f4cc66] text-[#13241d] font-semibold'
+                                : 'bg-[#1f4637] text-[#f4cc66] hover:bg-[#2b614b]'
                             }`}
                           >
                             <ThumbsUp className="w-3 h-3" />
@@ -560,8 +560,8 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                             }
                             className={`px-2 py-0.5 rounded-[2px] inline-flex items-center gap-1 cursor-pointer transition-colors ${
                               funnyActive
-                                ? 'bg-[#ffd166] text-[#141c26] font-semibold'
-                                : 'bg-[#21364a] text-[#66c0f4] hover:bg-[#2d4a66]'
+                                ? 'bg-[#ffd166] text-[#13241d] font-semibold'
+                                : 'bg-[#1f4637] text-[#f4cc66] hover:bg-[#2b614b]'
                             }`}
                           >
                             <Smile className="w-3 h-3" />
@@ -579,27 +579,27 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
           {/* Right Sidebar Cards */}
           <aside className="space-y-4">
             {/* Steam Features List */}
-            <div className="bg-[#121c27] border border-[#223447] rounded-sm p-3.5 space-y-1.5">
+            <div className="bg-[#11251d] border border-[#204335] rounded-sm p-3.5 space-y-1.5">
               {game.features.map((feat) => (
                 <div
                   key={feat}
-                  className="flex items-center gap-2.5 bg-[#192634] px-2.5 py-1.5 rounded-[2px] text-xs text-[#66c0f4]"
+                  className="flex items-center gap-2.5 bg-[#183127] px-2.5 py-1.5 rounded-[2px] text-xs text-[#f4cc66]"
                 >
-                  <Gamepad2 className="w-3.5 h-3.5 text-[#a9c8e0] shrink-0" />
+                  <Gamepad2 className="w-3.5 h-3.5 text-[#d1cab8] shrink-0" />
                   <span>{feat}</span>
                 </div>
               ))}
             </div>
 
             {/* Technical Details */}
-            <div className="bg-[#121c27] border border-[#223447] rounded-sm p-3.5 text-xs space-y-2 text-[#8f98a0]">
+            <div className="bg-[#11251d] border border-[#204335] rounded-sm p-3.5 text-xs space-y-2 text-[#8f98a0]">
               <div>
                 <span className="text-[#627382] uppercase text-[10.5px]">Title: </span>
                 <span className="text-[#c7d5e0]">{game.title}</span>
               </div>
               <div>
                 <span className="text-[#627382] uppercase text-[10.5px]">Genre: </span>
-                <span className="text-[#66c0f4]">{game.genres.join(', ')}</span>
+                <span className="text-[#f4cc66]">{game.genres.join(', ')}</span>
               </div>
               <div>
                 <span className="text-[#627382] uppercase text-[10.5px]">App ID: </span>
@@ -623,20 +623,20 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
 
             {/* Quick Controls Card */}
             {game.controls.length > 0 && (
-              <div className="bg-[#121c27] border border-[#223447] rounded-sm p-3.5">
-                <h3 className="text-[11px] uppercase tracking-wider font-bold text-[#66c0f4] mb-2.5">
+              <div className="bg-[#11251d] border border-[#204335] rounded-sm p-3.5">
+                <h3 className="text-[11px] uppercase tracking-wider font-bold text-[#f4cc66] mb-2.5">
                   Controls Quick Reference
                 </h3>
                 <div className="space-y-1.5 text-xs">
                   {game.controls.map((c, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-2 py-1 border-b border-[#1c2b3b] last:border-0"
+                      className="flex items-center justify-between gap-2 py-1 border-b border-[#1b382c] last:border-0"
                     >
-                      <kbd className="px-1.5 py-0.5 bg-[#1e2f42] border border-[#365370] rounded-[2px] font-mono text-[11px] text-white">
+                      <kbd className="px-1.5 py-0.5 bg-[#1c3f31] border border-[#336a54] rounded-[2px] font-mono text-[11px] text-white">
                         {c.input}
                       </kbd>
-                      <span className="text-[#b5c7d8] text-right">{c.action}</span>
+                      <span className="text-[#d3cbba] text-right">{c.action}</span>
                     </div>
                   ))}
                 </div>

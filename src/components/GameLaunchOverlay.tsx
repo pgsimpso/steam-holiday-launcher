@@ -107,10 +107,10 @@ export const GameLaunchOverlay: React.FC<GameLaunchOverlayProps> = ({
   return (
     <div
       ref={overlayContainerRef}
-      className="fixed inset-0 z-50 flex flex-col bg-[#0d1015]"
+      className="fixed inset-0 z-50 flex flex-col bg-[#0b1511]"
     >
       {/* Thin Steam In-Game Top Bar (Does not steal Escape key from the game) */}
-      <div className="h-10 bg-[#171a21] border-b border-[#2b3340] px-3 flex items-center justify-between gap-3 shrink-0 select-none">
+      <div className="h-10 bg-[#12231c] border-b border-[#234336] px-3 flex items-center justify-between gap-3 shrink-0 select-none">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src={resolveAssetUrl(game.assets.icon)}
@@ -139,20 +139,20 @@ export const GameLaunchOverlay: React.FC<GameLaunchOverlayProps> = ({
                   }
                 }}
                 aria-expanded={showControls}
-                className="px-2.5 py-1 rounded-sm bg-[#252c37] hover:bg-[#313b4a] text-xs text-[#c7d5e0] hover:text-white flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 py-1 rounded-sm bg-[#1e3a2e] hover:bg-[#284d3e] text-xs text-[#c7d5e0] hover:text-white flex items-center gap-1.5 cursor-pointer"
               >
-                <Keyboard className="w-3.5 h-3.5 text-[#66c0f4]" />
+                <Keyboard className="w-3.5 h-3.5 text-[#f4cc66]" />
                 <span className="hidden sm:inline">Controls</span>
               </button>
               {showControls && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-[#1e242e] border border-[#3a4659] rounded-sm shadow-2xl p-3 z-50">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#66c0f4] mb-2">
+                <div className="absolute right-0 top-full mt-2 w-64 bg-[#193026] border border-[#2f5c4a] rounded-sm shadow-2xl p-3 z-50">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#f4cc66] mb-2">
                     Controls
                   </div>
                   <div className="space-y-1.5 text-xs">
                     {game.controls.map((c, i) => (
                       <div key={i} className="flex items-center justify-between gap-2">
-                        <kbd className="px-1.5 py-0.5 bg-[#12161d] border border-[#343f50] rounded-[2px] font-mono text-[11px] text-white">
+                        <kbd className="px-1.5 py-0.5 bg-[#0f1d18] border border-[#2b5343] rounded-[2px] font-mono text-[11px] text-white">
                           {c.input}
                         </kbd>
                         <span className="text-[#c7d5e0] text-right">{c.action}</span>
@@ -168,12 +168,12 @@ export const GameLaunchOverlay: React.FC<GameLaunchOverlayProps> = ({
             type="button"
             onClick={handleToggleFullscreen}
             title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-            className="px-2.5 py-1 rounded-sm bg-[#252c37] hover:bg-[#313b4a] text-xs text-[#c7d5e0] hover:text-white flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1 rounded-sm bg-[#1e3a2e] hover:bg-[#284d3e] text-xs text-[#c7d5e0] hover:text-white flex items-center gap-1.5 cursor-pointer"
           >
             {isFullscreen ? (
-              <Minimize2 className="w-3.5 h-3.5 text-[#66c0f4]" />
+              <Minimize2 className="w-3.5 h-3.5 text-[#f4cc66]" />
             ) : (
-              <Maximize2 className="w-3.5 h-3.5 text-[#66c0f4]" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#f4cc66]" />
             )}
             <span className="hidden sm:inline">
               {isFullscreen ? 'Windowed' : 'Fullscreen'}
@@ -185,10 +185,10 @@ export const GameLaunchOverlay: React.FC<GameLaunchOverlayProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => onExit()}
-            className="px-2.5 py-1 rounded-sm bg-[#252c37] hover:bg-[#313b4a] text-xs text-[#c7d5e0] hover:text-white flex items-center gap-1.5"
+            className="px-2.5 py-1 rounded-sm bg-[#1e3a2e] hover:bg-[#284d3e] text-xs text-[#c7d5e0] hover:text-white flex items-center gap-1.5"
             title="If the game prefers its own tab, open it directly"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#66c0f4]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#f4cc66]" />
             <span className="hidden sm:inline">Open in New Tab</span>
           </a>
 
@@ -215,8 +215,8 @@ export const GameLaunchOverlay: React.FC<GameLaunchOverlayProps> = ({
           allowFullScreen
         />
         {isLoading && (
-          <div className="absolute inset-0 bg-[#0d1015]/90 flex flex-col items-center justify-center gap-3 pointer-events-none select-none z-10">
-            <Loader2 className="w-8 h-8 text-[#66c0f4] animate-spin" />
+          <div className="absolute inset-0 bg-[#0b1511]/90 flex flex-col items-center justify-center gap-3 pointer-events-none select-none z-10">
+            <Loader2 className="w-8 h-8 text-[#f4cc66] animate-spin" />
             <div className="text-sm font-medium text-[#c7d5e0]">
               Launching {game.title}...
             </div>
