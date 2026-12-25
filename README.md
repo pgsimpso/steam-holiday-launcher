@@ -19,6 +19,14 @@ http://localhost:5173/?for=Alex
 Customize the studio name, Winter Sale banner headline, bundle copy, and personal holiday note in:
 - `src/data/siteConfig.ts`
 
+### Link preview (Discord)
+
+The preview text and URLs are the `og:` and `twitter:` tags in `index.html`. If you change the greeting, the games, or the address the site is hosted at, update those tags. Regenerate the preview image (`public/share-card.jpg`) with:
+
+```bash
+npm run compose-share-image
+```
+
 ## Adding or Swapping a Game (Repeatable Workflow)
 
 Games are **100% data-driven**—any `src/data/games/<slug>.json` is automatically discovered and added to the Winter Sale, Holiday Bundle, Store, and Library.
