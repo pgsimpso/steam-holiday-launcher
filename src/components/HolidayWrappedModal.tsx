@@ -151,6 +151,16 @@ function computeArchetype(
   };
 }
 
+// Ashfall saves the run number starting at 1, so run 1 is "NG" and run 2 is "NG+1".
+function formatAshfallCycle(level: number): string {
+  return level > 1 ? `NG+${level - 1}` : 'NG';
+}
+
+// The page address without its query string or hash, so a personal ?for= name is not shared.
+function getShareUrl(): string {
+  return `${window.location.origin}${window.location.pathname}`;
+}
+
 export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
   open,
   state,
@@ -197,12 +207,13 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
       `> ${archetype.loreQuote}`,
       `🏆 **Trophies:** ${unlockedCount}/${totalAch} | 🎁 **Library:** ${state.claimedSlugs.length}/${totalGames} | ⏱️ **Launcher Time:** ${formatPlaytime(totalPlaytimeSec)}`,
       ``,
-      `🔥 **Ashfall:** NG+${snapshot.ashfall.level} · Clues ${snapshot.ashfall.cluesCount}/3 · Fiend ${snapshot.ashfall.fiend ? 'Slain' : 'Unbroken'} · Vigils ${snapshot.ashfall.bestVigils}`,
+      `🔥 **Ashfall:** ${formatAshfallCycle(snapshot.ashfall.level)} · Clues ${snapshot.ashfall.cluesCount}/3 · Fiend ${snapshot.ashfall.fiend ? 'Slain' : 'Unbroken'} · Vigils ${snapshot.ashfall.bestVigils}`,
       `🐾 **Cloverbrook Pack:** ${snapshot.cloverbrook.dogsRescued} Dogs Rescued · Museum ${snapshot.cloverbrook.donatedCount} · Bridge ${snapshot.cloverbrook.bridgeRepaired ? 'Repaired' : 'Out'}`,
       `🧶 **Smush Island:** ${snapshot.smush.bells.toLocaleString()} Bells · Museum ${snapshot.smush.donations} · Islands ${snapshot.smush.visitedIslands}`,
       `🦖 **Sickleclaw:** ${snapshot.sickleclaw.kills.toLocaleString()} Kills · Best ${snapshot.sickleclaw.bestTime}s · ${snapshot.sickleclaw.evoCount} Evos`,
       ``,
       `*Certified Noice · Christmas 2026 Gaming Group Collection*`,
+      `🎁 **Open the card:** ${getShareUrl()}`,
     ];
     return lines.join('\n');
   };
@@ -290,7 +301,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
       {
         title: 'Ashfall: St. Jude Parish',
         color: '#e08b46',
-        line1: `NG+${snapshot.ashfall.level} · Clues ${snapshot.ashfall.cluesCount}/3`,
+        line1: `${formatAshfallCycle(snapshot.ashfall.level)} · Clues ${snapshot.ashfall.cluesCount}/3`,
         line2: `Ash Fiend: ${snapshot.ashfall.fiend ? 'Slain' : 'Unbroken'} · Vigils: ${snapshot.ashfall.bestVigils}`,
       },
       {
@@ -453,7 +464,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
             <div className="bg-[#141d28] border border-[#e08b46]/45 rounded-sm p-3.5">
               <div className="font-bold text-[#e08b46]">Ashfall: St. Jude Parish</div>
               <div className="mt-1 text-[#d7e5f2]">
-                Cycle NG+{snapshot.ashfall.level} · Clues {snapshot.ashfall.cluesCount}/3 ·{' '}
+                Cycle {formatAshfallCycle(snapshot.ashfall.level)} · Clues {snapshot.ashfall.cluesCount}/3 ·{' '}
                 {snapshot.ashfall.fiend ? 'Ash Fiend Slain' : 'Ash Fiend Active'}
               </div>
               <div className="text-[11px] text-[#8ba0b4] mt-0.5">
