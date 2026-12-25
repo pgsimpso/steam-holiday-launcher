@@ -21,7 +21,7 @@ Customize the studio name, Winter Sale banner headline, bundle copy, and persona
 
 ### Link preview (Discord)
 
-The preview text and URLs are the `og:` and `twitter:` tags in `index.html`. If you change the greeting, the games, or the address the site is hosted at, update those tags and `GREETING` in `scripts/compose-share-image.mjs`. Regenerate the preview image (`public/share-card.jpg`) with:
+The preview text and URLs are the `og:` and `twitter:` tags in `index.html`. If you change the greeting, the games, or the address the site is hosted at, update those tags. Regenerate the preview image (`public/share-card.jpg`) with:
 
 ```bash
 npm run compose-share-image

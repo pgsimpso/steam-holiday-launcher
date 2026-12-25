@@ -3,7 +3,7 @@
  * compose-share-image.mjs
  * Renders public/share-card.jpg (1200x630), the image Discord and other apps show
  * when the card's link is pasted. Reuses the storefront's own banner illustration,
- * the greeting below, and each game's main capsule (no AI art).
+ * the greeting in siteConfig.ts, and each game's main capsule (no AI art).
  *
  * Re-run after changing the games, the greeting, or the banner art:
  *   npm run compose-share-image
@@ -17,8 +17,8 @@ import { launchBrowser } from './browser-helper.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'share-card.jpg');
 
-// Keep in step with og:title in index.html.
-const GREETING = 'Merry Christmas!';
+const escapeHtml = (text) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const server = await createServer({
   root: ROOT,
@@ -29,6 +29,7 @@ let browser;
 try {
   await server.listen();
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  const { siteConfig } = await server.ssrLoadModule('/src/data/siteConfig.ts');
 
   const slugs = fs
     .readdirSync(path.join(ROOT, 'src/data/games'))
@@ -64,7 +65,7 @@ try {
 ${scene}
 <div class="snow"></div>
 <div class="copy">
-  <h1>${GREETING}</h1>
+  <h1>${escapeHtml(siteConfig.giftNoteHeading)}</h1>
   <p>${slugs.length} free games made for our group</p>
 </div>
 <div class="games">${capsules}</div>`);
