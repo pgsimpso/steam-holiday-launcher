@@ -89,6 +89,8 @@ export interface GameManifest {
   playUrl: string;
   /** If false, clicking PLAY opens a new tab directly instead of iframe overlay */
   embedAllowed?: boolean;
+  /** True if the game can't be played by touch, so phone visitors see a "Best on a computer" notice */
+  needsComputer?: boolean;
   developer: string;
   publisher: string;
   releaseDate: string;

@@ -90,6 +90,7 @@ node scripts/produce-trailer.mjs --slug <slug> --source "<game-source-dir>" --ur
    - Set `originalPrice` to a playful full-price value (e.g. `19.99` or `29.99`) and `discountPercent: 100` so the Winter Sale badge reads `-100% FREE`.
    - Include playful, thematic **System Requirements** (Minimum & Recommended).
    - Set `playUrl` to the real hosted URL (and `embedAllowed: false` only if the host sets `X-Frame-Options: DENY`).
+   - Set `needsComputer: true` if the game's input code has no touch movement, so phone visitors see a "Best on a computer" notice. Only claim touch support you found in that code.
 2. Validate all assets and build:
    ```bash
    node scripts/validate-game.mjs --slug <slug>
