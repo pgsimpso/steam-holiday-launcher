@@ -263,7 +263,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
     // Header badge
     ctx.fillStyle = '#beee11';
     ctx.font = 'bold 20px "Segoe UI", sans-serif';
-    ctx.fillText('STEAM WINTER SALE 2026 · GAMING GROUP WRAPPED', 64, 86);
+    ctx.fillText('NOT-REALLY-STEAM WINTER SALE 2026 · GAMING GROUP WRAPPED', 64, 86);
 
     // Recipient + Archetype
     ctx.fillStyle = '#ffffff';
@@ -380,7 +380,7 @@ export const HolidayWrappedModal: React.FC<HolidayWrappedModalProps> = ({
             <Sparkles className="w-5 h-5 text-[#ffd166]" />
             <div>
               <div className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#beee11]">
-                Steam Winter Sale 2026 · Personal Recap
+                Not-Really-Steam Winter Sale 2026 · Personal Recap
               </div>
               <h2
                 id="wrapped-modal-title"

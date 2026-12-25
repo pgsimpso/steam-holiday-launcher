@@ -338,7 +338,7 @@ export function useSteamState(games: GameManifest[]) {
         if (prev.claimedSlugs.includes(slug)) return prev;
         return { ...prev, claimedSlugs: [...prev.claimedSlugs, slug] };
       });
-      if (game) showToast(`Added "${game.title}" to your Steam Library!`);
+      if (game) showToast(`Added "${game.title}" to your pretend Library!`);
     },
     [games, showToast],
   );

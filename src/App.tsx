@@ -5,6 +5,7 @@ import { GameLaunchOverlay } from './components/GameLaunchOverlay';
 import { GiftAntivirusModal } from './components/GiftAntivirusModal';
 import { HolidayWrappedModal } from './components/HolidayWrappedModal';
 import { LibraryView } from './components/LibraryView';
+import { ParodyRibbon } from './components/ParodyRibbon';
 import { SteamBottomBar } from './components/SteamBottomBar';
 import { SteamTopBar } from './components/SteamTopBar';
 import { StoreGamePage } from './components/StoreGamePage';
@@ -188,6 +189,8 @@ export const App: React.FC = () => {
     <div className="h-screen flex flex-col bg-[#171a21] text-[#c7d5e0] overflow-hidden">
       {/* Gentle Winter Snowfall across Launcher views (paused while in-game) */}
       <WinterSnowfall enabled={state.snowEnabled && !runningGame} />
+
+      <ParodyRibbon />
 
       <SteamTopBar
         route={route}

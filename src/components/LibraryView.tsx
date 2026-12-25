@@ -390,7 +390,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <Gift className="w-8 h-8 text-[#ffd166]" />
                 </div>
                 <h1 className="text-2xl font-bold text-white">
-                  Your Holiday Steam Library Is Waiting!
+                  Your Pretend Holiday Library Is Waiting!
                 </h1>
                 <p className="mt-2.5 text-sm text-[#a6b5c4] max-w-md mx-auto leading-relaxed">
                   You haven&apos;t claimed your Christmas games yet. Head over to the{' '}

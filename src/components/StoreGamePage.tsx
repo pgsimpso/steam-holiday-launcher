@@ -16,6 +16,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
 import type { ActiveRoute, GameManifest } from '../types/steam';
 import { ComputerNotice } from './ComputerNotice';
 import { formatPrice, resolveAssetUrl } from '../utils/format';
@@ -338,7 +339,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 <div>
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#beee11]">
                     <Check className="w-4 h-4" />
-                    In Your Steam Library
+                    In Your Pretend Library
                   </div>
                   <h2 className="text-lg font-semibold text-white mt-0.5">
                     {game.title} is already in your Library
@@ -388,6 +389,9 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                     </button>
                   </div>
                 </div>
+                <p className="mt-3 text-xs text-[#c7d5e0] sm:text-right">
+                  {siteConfig.parodyClaimNote}
+                </p>
               </div>
             )}
 

@@ -131,6 +131,9 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
                   <span>&gt; Checking chores status before raid start...</span>
                 </div>
                 <div className="text-[#beee11] pl-5">
+                  ✓ Your real Steam account: NOT TOUCHED (this is a parody)
+                </div>
+                <div className="text-[#beee11] pl-5">
                   ✓ Chores status: DEFERRED (Official Games Day Verified)
                 </div>
                 <div className="pl-5 text-[#d7e6f4]">

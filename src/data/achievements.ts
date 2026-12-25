@@ -232,7 +232,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     id: 'now-i-can-conduct-business',
     title: 'Now I Can Conduct Business!',
     description:
-      'Install all 4 games in your Steam Library and launch your first Holiday session.',
+      'Install all 4 games in your pretend Library and launch your first Holiday session.',
     scope: 'launcher',
     scopeLabel: 'Holiday Launcher',
     badgeEmoji: '📄',

@@ -11,6 +11,10 @@ export interface SiteConfig {
   walletBalance: string;
   giftNoteHeading: string;
   giftNoteBody: string;
+  /** Always-visible strip at the very top of every page. */
+  parodyRibbon: string;
+  /** Shown wherever a visitor claims a game. */
+  parodyClaimNote: string;
 }
 
 export const siteConfig: SiteConfig = {
@@ -28,5 +32,8 @@ export const siteConfig: SiteConfig = {
   walletBalance: '$0.00',
   giftNoteHeading: 'Merry Christmas!',
   giftNoteBody:
-    'Is today a chores day or a games day? Grateful to have this lil gaming group—welcome to your personal Steam Winter Sale! Browse the trailers, read the suspiciously specific archetype reviews, unwrap the bundle, and jump straight into your Library.',
+    'Is today a chores day or a games day? Grateful to have this lil gaming group—welcome to your personal pretend Winter Sale! Browse the trailers, read the suspiciously specific archetype reviews, unwrap the bundle, and jump straight into your Library.',
+  parodyRibbon: 'Holiday parody, not the real Steam. Nothing is added to your Steam account.',
+  parodyClaimNote:
+    'Just for fun: this stays on this page, in your browser. Your real Steam account is never touched.',
 };

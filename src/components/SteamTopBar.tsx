@@ -437,7 +437,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
               <button
                 type="button"
                 onClick={() => setEditingName(true)}
-                title="Click to personalize your Steam display name"
+                title="Click to personalize your display name"
                 className="flex items-center gap-2 text-left group"
               >
                 <div className="leading-tight">
