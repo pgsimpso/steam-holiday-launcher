@@ -27,6 +27,7 @@ import type {
   PersistedSteamState,
 } from '../types/steam';
 import { formatLastPlayed, formatPlaytime, resolveAssetUrl } from '../utils/format';
+import { ComputerNotice } from './ComputerNotice';
 
 interface LibraryViewProps {
   allGames: GameManifest[];
@@ -706,6 +707,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
                 {/* STEAM ACTION BAR (PLAY / INSTALL + STATS + GEAR) */}
                 <div className="bg-[#232932]/90 border-y border-[#2d3542] px-4 sm:px-8 py-4 backdrop-blur-sm">
+                  <ComputerNotice game={game} className="max-w-[1100px] mx-auto mb-4" />
                   <div className="max-w-[1100px] mx-auto flex flex-wrap items-center justify-between gap-4">
                     {/* Left: Primary Button + Stats */}
                     <div className="flex flex-wrap items-center gap-5 sm:gap-7">

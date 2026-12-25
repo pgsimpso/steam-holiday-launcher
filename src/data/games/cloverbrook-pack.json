@@ -6,6 +6,7 @@
   "tagline": "Befriend lost dogs across seven cozy biomes, bake homemade treats, crack open anvil geodes, and restore a warm pixel-lit valley.",
   "playUrl": "https://pgsimpso.github.io/cloverbrook-pack/",
   "embedAllowed": true,
+  "needsComputer": true,
   "developer": "North Pole Dev Co.",
   "publisher": "North Pole Dev Co.",
   "releaseDate": "Dec 23, 2026",
@@ -27,7 +28,7 @@
   "features": [
     "8 Rescuable Dogs With Unique Personalities",
     "7 Connected Biomes & Seasonal Festivals",
-    "Full Gamepad, Keyboard & Touch Support",
+    "Full Gamepad & Keyboard Support",
     "Anvil Geode Appraisal & Museum Restoration",
     "Starlight Eve (Winter Day 24) Instant Start Toggle"
   ],
@@ -50,7 +51,7 @@
       "heading": "Made for Cozy Couch & Handheld Play",
       "body": "Cloverbrook Pack pairs crisp 16-pixels-per-unit sprites with real-time Three.js shadows, dynamic seasons, and a gentle procedural soundtrack.",
       "bullets": [
-        "Seamless auto-prompts for Keyboard & Mouse, Xbox / PlayStation / Switch controllers, and mobile touch controls.",
+        "Seamless auto-prompts for Keyboard & Mouse and Xbox / PlayStation / Switch controllers.",
         "Built-in High / Performance graphics toggle so laptops and older GPUs glide effortlessly.",
         "Heart events, seasonal festivals, secret trail notes, and cozy porch stargazing."
       ]

@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ActiveRoute, GameManifest } from '../types/steam';
+import { ComputerNotice } from './ComputerNotice';
 import { formatPrice, resolveAssetUrl } from '../utils/format';
 
 interface StoreGamePageProps {
@@ -144,6 +145,8 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
             )}
           </div>
         </div>
+
+        <ComputerNotice game={game} className="mb-4" />
 
         {/* Main Hero Showcase Box (Video/Screenshots + Right Metadata Column) */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.68fr_1fr] gap-4 bg-gradient-to-b from-[#0e1620] to-[#111c29] p-3 sm:p-4 rounded-sm border border-[#223548] shadow-[0_8px_28px_rgba(0,0,0,0.45)]">

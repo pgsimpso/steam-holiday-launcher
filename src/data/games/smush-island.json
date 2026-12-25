@@ -6,6 +6,7 @@
   "tagline": "Move to a handcrafted needle-felted island full of squishy-faced dog villagers, museum fossil digs, gacha capsules, and island flights.",
   "playUrl": "https://pgsimpso.github.io/smush-island/",
   "embedAllowed": true,
+  "needsComputer": true,
   "developer": "North Pole Dev Co.",
   "publisher": "North Pole Dev Co.",
   "releaseDate": "Dec 23, 2026",
