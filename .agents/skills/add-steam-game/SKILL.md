@@ -72,16 +72,18 @@ Use this workflow whenever the user gives you a game's **source code path** and/
 3. Visually verify the generated assets (`hero.png`, `logo.png`, `library-capsule.png`, `header.png`, `main-capsule.png`, `small-capsule.png`, `icon.png`) with `read_file`. Remember: `hero.png` must have **zero text** because `logo.png` floats dynamically on top of it in the Steam Library!
 
 ## Stage 4: Produce the Store Page Trailer (`scripts/produce-trailer.mjs`)
-Delegate the 20–40s indie-style trailer storyboard and video production to **Claude Code** (`claude` CLI) or **Codex CLI** (`codex` CLI):
+Delegate trailer storyboarding and video production using the **recommended two-stage Hybrid pipeline** (Codex directs clear, readable pacing & concept -> Claude Code shoots, grades, scores, and renders 1080p 60fps MP4), or invoke either CLI standalone:
 
 ```bash
-# Using Claude Code CLI (default)
-node scripts/produce-trailer.mjs --slug <slug> --source "<game-source-dir>" --url "<game-url>" --agent claude
+# Recommended Hybrid pipeline: Codex (gpt-6.3-astra) storyboards -> Claude Code (claude-opus-5-6) produces
+node scripts/produce-trailer.mjs --slug <slug> --source "<game-source-dir>" --url "<game-url>" --agent hybrid --duration 36
 
-# Or specifying a specific model / Codex CLI
-node scripts/produce-trailer.mjs --slug <slug> --source "<game-source-dir>" --url "<game-url>" --agent codex --model <model-name>
+# Or run standalone with Claude Code or Codex CLI:
+node scripts/produce-trailer.mjs --slug <slug> --source "<game-source-dir>" --url "<game-url>" --agent claude --model claude-opus-5-6
+node scripts/produce-trailer.mjs --slug <slug> --source "<game-source-dir>" --url "<game-url>" --agent codex --model gpt-6.3-astra
 ```
-- The runner generates a detailed Indie Trailer Director brief at `staging/<slug>/trailer-brief.md`, invokes the chosen CLI, and verifies `public/games/<slug>/trailer.mp4` (`H.264`, `yuv420p`, `+faststart`) and `public/games/<slug>/trailer-poster.jpg` with `ffprobe`.
+- Hybrid mode writes `master-storyboard.md` in Stage 1 (Codex) and executes it faithfully in Stage 2 (Claude Code), keeping cuts readable (2.5–4.5s per beat) while preserving Claude's visual/audio polish.
+- Pass `--storyboard-only` / `--produce-from-storyboard <path>` if you want to review or tweak Codex's storyboard before Claude renders.
 - Note: On Windows inside the Antigravity sandbox, external agent CLIs that need API network access must be run with `BypassSandbox: true`.
 
 ## Stage 5: Author the Steam Manifest & Validate
