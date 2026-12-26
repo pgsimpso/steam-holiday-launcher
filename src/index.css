@@ -87,44 +87,13 @@
   color: #ffffff;
 }
 
-/* Festive Christmas Animations */
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--flake-opacity, 0.75);
-  }
-  90% {
-    opacity: var(--flake-opacity, 0.75);
-  }
-  100% {
-    transform: translate3d(var(--flake-drift, 30px), 105vh, 0) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-.snowflake {
-  position: fixed;
-  top: 0;
-  pointer-events: none;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 30% 30%, #ffffff 0%, rgba(210, 238, 255, 0.85) 60%, rgba(255, 255, 255, 0) 100%);
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
+/* Festive Christmas Animations (compositor-only GPU properties) */
 @keyframes bulbTwinkle {
   0%, 100% {
     opacity: 1;
-    filter: drop-shadow(0 0 6px currentColor);
   }
   50% {
-    opacity: 0.45;
-    filter: drop-shadow(0 0 2px currentColor);
+    opacity: 0.42;
   }
 }
 
@@ -146,10 +115,39 @@
   animation: sleighGlide 4.2s ease-in-out infinite;
 }
 
+@keyframes loaderSleighBob {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.5deg);
+  }
+}
+
+.loader-sleigh-bob {
+  animation: loaderSleighBob 1.35s ease-in-out infinite;
+}
+
+@keyframes loaderSteamWisp {
+  0%, 100% {
+    opacity: 0.95;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(-2px);
+  }
+}
+
+.loader-steam-wisp {
+  animation: loaderSteamWisp 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snowflake,
   .holiday-bulb,
-  .sleigh-float {
+  .sleigh-float,
+  .loader-sleigh-bob,
+  .loader-steam-wisp {
     animation: none !important;
   }
 }

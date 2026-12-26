@@ -77,6 +77,8 @@ export interface GameAssets {
   }>;
   /** 16:9 real gameplay screenshots */
   screenshots: string[];
+  /** Lightweight 360x202 thumbnails for fast storefront/strip rendering */
+  screenshotThumbs?: string[];
 }
 
 export interface GameManifest {

@@ -13,7 +13,12 @@
   "discountPercent": 100,
   "installSizeMB": 248,
   "accentColor": "#e08b46",
-  "genres": ["Action", "Action RPG", "Souls-like", "Dark Fantasy"],
+  "genres": [
+    "Action",
+    "Action RPG",
+    "Souls-like",
+    "Dark Fantasy"
+  ],
   "tags": [
     "Souls-like",
     "Third-Person",
@@ -159,35 +164,70 @@
     }
   ],
   "controls": [
-    { "input": "W A S D", "action": "Move (Shift = Sprint)" },
-    { "input": "Space / B", "action": "Dodge Roll (Perfect Dodge restores Focus)" },
-    { "input": "L-Click / J", "action": "Light Attack / Stealth Backstab" },
-    { "input": "R-Click / K", "action": "Heavy Attack" },
-    { "input": "Q / LB", "action": "Ghost-Flame Lantern Burst" },
-    { "input": "F / X", "action": "Crimson Tincture Flask (Heal)" },
-    { "input": "C / D-Down", "action": "Bitter Ash-Salt Phial (Quick Slot)" },
-    { "input": "T / M-Click", "action": "Toggle Enemy Lock-On" },
-    { "input": "E / A", "action": "Collect Evidence / Rest / Operate Gate" }
+    {
+      "input": "W A S D",
+      "action": "Move (Shift = Sprint)"
+    },
+    {
+      "input": "Space / B",
+      "action": "Dodge Roll (Perfect Dodge restores Focus)"
+    },
+    {
+      "input": "L-Click / J",
+      "action": "Light Attack / Stealth Backstab"
+    },
+    {
+      "input": "R-Click / K",
+      "action": "Heavy Attack"
+    },
+    {
+      "input": "Q / LB",
+      "action": "Ghost-Flame Lantern Burst"
+    },
+    {
+      "input": "F / X",
+      "action": "Crimson Tincture Flask (Heal)"
+    },
+    {
+      "input": "C / D-Down",
+      "action": "Bitter Ash-Salt Phial (Quick Slot)"
+    },
+    {
+      "input": "T / M-Click",
+      "action": "Toggle Enemy Lock-On"
+    },
+    {
+      "input": "E / A",
+      "action": "Collect Evidence / Rest / Operate Gate"
+    }
   ],
   "logoPosition": "bottom-left",
   "featuredOrder": 1,
   "assets": {
-    "hero": "games/ashfall/hero.png",
-    "logo": "games/ashfall/logo.png",
-    "libraryCapsule": "games/ashfall/library-capsule.png",
-    "header": "games/ashfall/header.png",
-    "mainCapsule": "games/ashfall/main-capsule.png",
-    "smallCapsule": "games/ashfall/small-capsule.png",
-    "icon": "games/ashfall/icon.png",
+    "hero": "games/ashfall/hero.webp",
+    "logo": "games/ashfall/logo.webp",
+    "libraryCapsule": "games/ashfall/library-capsule.webp",
+    "header": "games/ashfall/header.webp",
+    "mainCapsule": "games/ashfall/main-capsule.webp",
+    "smallCapsule": "games/ashfall/small-capsule.webp",
+    "icon": "games/ashfall/icon.webp",
     "trailer": "games/ashfall/trailer.mp4",
-    "trailerPoster": "games/ashfall/trailer-poster.jpg",
+    "trailerPoster": "games/ashfall/trailer-poster.webp",
     "screenshots": [
-      "games/ashfall/screenshots/01.png",
-      "games/ashfall/screenshots/02.png",
-      "games/ashfall/screenshots/03.png",
-      "games/ashfall/screenshots/04.png",
-      "games/ashfall/screenshots/05.png",
-      "games/ashfall/screenshots/06.png"
+      "games/ashfall/screenshots/01.webp",
+      "games/ashfall/screenshots/02.webp",
+      "games/ashfall/screenshots/03.webp",
+      "games/ashfall/screenshots/04.webp",
+      "games/ashfall/screenshots/05.webp",
+      "games/ashfall/screenshots/06.webp"
+    ],
+    "screenshotThumbs": [
+      "games/ashfall/screenshots/thumbs/01.webp",
+      "games/ashfall/screenshots/thumbs/02.webp",
+      "games/ashfall/screenshots/thumbs/03.webp",
+      "games/ashfall/screenshots/thumbs/04.webp",
+      "games/ashfall/screenshots/thumbs/05.webp",
+      "games/ashfall/screenshots/thumbs/06.webp"
     ]
   }
 }

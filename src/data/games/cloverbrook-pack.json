@@ -14,7 +14,12 @@
   "discountPercent": 100,
   "installSizeMB": 142,
   "accentColor": "#f4b942",
-  "genres": ["Adventure", "Life Sim", "Cozy", "Indie"],
+  "genres": [
+    "Adventure",
+    "Life Sim",
+    "Cozy",
+    "Indie"
+  ],
   "tags": [
     "Cozy",
     "Dogs",
@@ -151,33 +156,64 @@
     }
   ],
   "controls": [
-    { "input": "W A S D", "action": "Walk (Shift = Crouch / Sneak)" },
-    { "input": "E / A", "action": "Interact / Talk / Inspect" },
-    { "input": "R / X", "action": "Pet Nearest Dog" },
-    { "input": "T / L3", "action": "Toss Treat" },
-    { "input": "Q / LB", "action": "Whistle Pack" },
-    { "input": "F / RB", "action": "Scent Track" },
-    { "input": "G / R3", "action": "Throw Fetch" },
-    { "input": "J / M / Tab", "action": "Open Pack Binder / Map" }
+    {
+      "input": "W A S D",
+      "action": "Walk (Shift = Crouch / Sneak)"
+    },
+    {
+      "input": "E / A",
+      "action": "Interact / Talk / Inspect"
+    },
+    {
+      "input": "R / X",
+      "action": "Pet Nearest Dog"
+    },
+    {
+      "input": "T / L3",
+      "action": "Toss Treat"
+    },
+    {
+      "input": "Q / LB",
+      "action": "Whistle Pack"
+    },
+    {
+      "input": "F / RB",
+      "action": "Scent Track"
+    },
+    {
+      "input": "G / R3",
+      "action": "Throw Fetch"
+    },
+    {
+      "input": "J / M / Tab",
+      "action": "Open Pack Binder / Map"
+    }
   ],
   "logoPosition": "bottom-left",
   "featuredOrder": 2,
   "assets": {
-    "hero": "games/cloverbrook-pack/hero.png",
-    "logo": "games/cloverbrook-pack/logo.png",
-    "libraryCapsule": "games/cloverbrook-pack/library-capsule.png",
-    "header": "games/cloverbrook-pack/header.png",
-    "mainCapsule": "games/cloverbrook-pack/main-capsule.png",
-    "smallCapsule": "games/cloverbrook-pack/small-capsule.png",
-    "icon": "games/cloverbrook-pack/icon.png",
+    "hero": "games/cloverbrook-pack/hero.webp",
+    "logo": "games/cloverbrook-pack/logo.webp",
+    "libraryCapsule": "games/cloverbrook-pack/library-capsule.webp",
+    "header": "games/cloverbrook-pack/header.webp",
+    "mainCapsule": "games/cloverbrook-pack/main-capsule.webp",
+    "smallCapsule": "games/cloverbrook-pack/small-capsule.webp",
+    "icon": "games/cloverbrook-pack/icon.webp",
     "trailer": "games/cloverbrook-pack/trailer.mp4",
-    "trailerPoster": "games/cloverbrook-pack/trailer-poster.jpg",
+    "trailerPoster": "games/cloverbrook-pack/trailer-poster.webp",
     "screenshots": [
-      "games/cloverbrook-pack/screenshots/01.png",
-      "games/cloverbrook-pack/screenshots/02.png",
-      "games/cloverbrook-pack/screenshots/03.png",
-      "games/cloverbrook-pack/screenshots/04.png",
-      "games/cloverbrook-pack/screenshots/05.png"
+      "games/cloverbrook-pack/screenshots/01.webp",
+      "games/cloverbrook-pack/screenshots/02.webp",
+      "games/cloverbrook-pack/screenshots/03.webp",
+      "games/cloverbrook-pack/screenshots/04.webp",
+      "games/cloverbrook-pack/screenshots/05.webp"
+    ],
+    "screenshotThumbs": [
+      "games/cloverbrook-pack/screenshots/thumbs/01.webp",
+      "games/cloverbrook-pack/screenshots/thumbs/02.webp",
+      "games/cloverbrook-pack/screenshots/thumbs/03.webp",
+      "games/cloverbrook-pack/screenshots/thumbs/04.webp",
+      "games/cloverbrook-pack/screenshots/thumbs/05.webp"
     ]
   }
 }

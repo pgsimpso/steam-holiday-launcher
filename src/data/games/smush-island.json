@@ -14,7 +14,12 @@
   "discountPercent": 100,
   "installSizeMB": 186,
   "accentColor": "#f4a261",
-  "genres": ["Life Sim", "Cozy", "Sandbox", "Indie"],
+  "genres": [
+    "Life Sim",
+    "Cozy",
+    "Sandbox",
+    "Indie"
+  ],
   "tags": [
     "Cozy",
     "Life Sim",
@@ -151,32 +156,60 @@
     }
   ],
   "controls": [
-    { "input": "W A S D", "action": "Move (Shift = Sprint, Ctrl = Creep)" },
-    { "input": "Space / E", "action": "Use Tool / Interact" },
-    { "input": "X / Q", "action": "Tool Ring / Emotes Wheel" },
-    { "input": "1 - 5", "action": "Quick-Equip Tools" },
-    { "input": "Tab / P", "action": "Open Nook-Style Phone" },
-    { "input": "I / M / T", "action": "Bag / Critterpedia / Pug Miles" },
-    { "input": "R / Esc", "action": "Rotate Placement / Back" }
+    {
+      "input": "W A S D",
+      "action": "Move (Shift = Sprint, Ctrl = Creep)"
+    },
+    {
+      "input": "Space / E",
+      "action": "Use Tool / Interact"
+    },
+    {
+      "input": "X / Q",
+      "action": "Tool Ring / Emotes Wheel"
+    },
+    {
+      "input": "1 - 5",
+      "action": "Quick-Equip Tools"
+    },
+    {
+      "input": "Tab / P",
+      "action": "Open Nook-Style Phone"
+    },
+    {
+      "input": "I / M / T",
+      "action": "Bag / Critterpedia / Pug Miles"
+    },
+    {
+      "input": "R / Esc",
+      "action": "Rotate Placement / Back"
+    }
   ],
   "logoPosition": "bottom-left",
   "featuredOrder": 3,
   "assets": {
-    "hero": "games/smush-island/hero.png",
-    "logo": "games/smush-island/logo.png",
-    "libraryCapsule": "games/smush-island/library-capsule.png",
-    "header": "games/smush-island/header.png",
-    "mainCapsule": "games/smush-island/main-capsule.png",
-    "smallCapsule": "games/smush-island/small-capsule.png",
-    "icon": "games/smush-island/icon.png",
+    "hero": "games/smush-island/hero.webp",
+    "logo": "games/smush-island/logo.webp",
+    "libraryCapsule": "games/smush-island/library-capsule.webp",
+    "header": "games/smush-island/header.webp",
+    "mainCapsule": "games/smush-island/main-capsule.webp",
+    "smallCapsule": "games/smush-island/small-capsule.webp",
+    "icon": "games/smush-island/icon.webp",
     "trailer": "games/smush-island/trailer.mp4",
-    "trailerPoster": "games/smush-island/trailer-poster.jpg",
+    "trailerPoster": "games/smush-island/trailer-poster.webp",
     "screenshots": [
-      "games/smush-island/screenshots/01.png",
-      "games/smush-island/screenshots/02.png",
-      "games/smush-island/screenshots/03.png",
-      "games/smush-island/screenshots/04.png",
-      "games/smush-island/screenshots/05.png"
+      "games/smush-island/screenshots/01.webp",
+      "games/smush-island/screenshots/02.webp",
+      "games/smush-island/screenshots/03.webp",
+      "games/smush-island/screenshots/04.webp",
+      "games/smush-island/screenshots/05.webp"
+    ],
+    "screenshotThumbs": [
+      "games/smush-island/screenshots/thumbs/01.webp",
+      "games/smush-island/screenshots/thumbs/02.webp",
+      "games/smush-island/screenshots/thumbs/03.webp",
+      "games/smush-island/screenshots/thumbs/04.webp",
+      "games/smush-island/screenshots/thumbs/05.webp"
     ]
   }
 }

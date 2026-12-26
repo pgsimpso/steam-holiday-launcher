@@ -1,20 +1,41 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { AchievementToast } from './components/AchievementToast';
-import { GameLaunchOverlay } from './components/GameLaunchOverlay';
-import { GiftAntivirusModal } from './components/GiftAntivirusModal';
-import { HolidayWrappedModal } from './components/HolidayWrappedModal';
-import { LibraryView } from './components/LibraryView';
+import { HolidayLoadingScreen } from './components/HolidayLoadingScreen';
 import { ParodyRibbon } from './components/ParodyRibbon';
 import { SteamBottomBar } from './components/SteamBottomBar';
 import { SteamTopBar } from './components/SteamTopBar';
-import { StoreGamePage } from './components/StoreGamePage';
 import { WinterSaleStorefront } from './components/WinterSaleStorefront';
 import { WinterSnowfall } from './components/WinterSnowfall';
 import { allGames, getGameBySlug } from './data/gamesLoader';
 import { useCrossGameAchievements } from './hooks/useCrossGameAchievements';
 import { useSteamState } from './hooks/useSteamState';
 import type { ActiveRoute } from './types/steam';
+
+const loadStoreGamePage = () => import('./components/StoreGamePage');
+const loadLibraryView = () => import('./components/LibraryView');
+
+const StoreGamePage = lazy(() =>
+  loadStoreGamePage().then((m) => ({ default: m.StoreGamePage })),
+);
+const LibraryView = lazy(() =>
+  loadLibraryView().then((m) => ({ default: m.LibraryView })),
+);
+const GameLaunchOverlay = lazy(() =>
+  import('./components/GameLaunchOverlay').then((m) => ({
+    default: m.GameLaunchOverlay,
+  })),
+);
+const GiftAntivirusModal = lazy(() =>
+  import('./components/GiftAntivirusModal').then((m) => ({
+    default: m.GiftAntivirusModal,
+  })),
+);
+const HolidayWrappedModal = lazy(() =>
+  import('./components/HolidayWrappedModal').then((m) => ({
+    default: m.HolidayWrappedModal,
+  })),
+);
 
 function parseHashRoute(): ActiveRoute {
   const hash = window.location.hash.replace(/^#\/?/, '');
@@ -63,6 +84,36 @@ export const App: React.FC = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [bundleModalOpen, setBundleModalOpen] = useState(false);
   const [wrappedModalOpen, setWrappedModalOpen] = useState(false);
+  const [showLoader, setShowLoader] = useState(true);
+  const [loaderRunId, setLoaderRunId] = useState(0);
+
+  // Warm-prefetch secondary view chunks during browser idle time after initial load
+  useEffect(() => {
+    if (showLoader) return;
+    const prefetch = () => {
+      void loadStoreGamePage();
+      void loadLibraryView();
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(prefetch, { timeout: 1800 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetch, 600);
+    return () => window.clearTimeout(timer);
+  }, [showLoader]);
+
+  const handleCompleteLoader = useCallback(() => {
+    setShowLoader(false);
+  }, []);
+
+  const handleReplayLoader = useCallback(() => {
+    setLoaderRunId((id) => id + 1);
+    setShowLoader(true);
+  }, []);
 
   const storeHomeScrollRef = useRef<HTMLDivElement>(null);
   const storeGameScrollRef = useRef<HTMLDivElement>(null);
@@ -187,8 +238,18 @@ export const App: React.FC = () => {
 
   return (
     <div className="h-screen flex flex-col bg-[#12231c] text-[#c7d5e0] overflow-hidden">
-      {/* Gentle Winter Snowfall across Launcher views (paused while in-game) */}
-      <WinterSnowfall enabled={state.snowEnabled && !runningGame} />
+      {/* Animated Holiday Loading Screen with Progress Bar */}
+      {showLoader && (
+        <HolidayLoadingScreen
+          key={loaderRunId}
+          games={allGames}
+          profileName={state.profileName}
+          onComplete={handleCompleteLoader}
+        />
+      )}
+
+      {/* Realistic Winter Snowfall across Launcher views (paused while loading or in-game) */}
+      <WinterSnowfall enabled={state.snowEnabled && !runningGame && !showLoader} />
 
       <ParodyRibbon />
 
@@ -205,6 +266,7 @@ export const App: React.FC = () => {
         totalCount={allGames.length}
         snowEnabled={state.snowEnabled}
         onToggleSnow={toggleSnow}
+        onReplayLoader={handleReplayLoader}
         onClaimAll={handleRequestClaimBundle}
         onResetProgress={resetProgress}
         onOpenMobileSidebar={
@@ -230,14 +292,22 @@ export const App: React.FC = () => {
         {route.view === 'store-game' && (
           <div ref={storeGameScrollRef} className="flex-1 overflow-y-auto">
             {activeStoreGame ? (
-              <StoreGamePage
-                key={activeStoreGame.slug}
-                game={activeStoreGame}
-                isClaimed={state.claimedSlugs.includes(activeStoreGame.slug)}
-                paused={Boolean(runningGame)}
-                onNavigate={navigate}
-                onClaimGame={claimGame}
-              />
+              <Suspense
+                fallback={
+                  <div className="p-12 text-center text-xs uppercase tracking-widest text-[#f4cc66]">
+                    Loading Store Page...
+                  </div>
+                }
+              >
+                <StoreGamePage
+                  key={activeStoreGame.slug}
+                  game={activeStoreGame}
+                  isClaimed={state.claimedSlugs.includes(activeStoreGame.slug)}
+                  paused={Boolean(runningGame)}
+                  onNavigate={navigate}
+                  onClaimGame={claimGame}
+                />
+              </Suspense>
             ) : (
               <div className="p-12 text-center text-sm text-[#8f98a0]">
                 Game not found.{' '}
@@ -254,24 +324,32 @@ export const App: React.FC = () => {
         )}
 
         {(route.view === 'library-home' || route.view === 'library-game') && (
-          <LibraryView
-            allGames={allGames}
-            state={state}
-            route={route}
-            activeDownload={activeDownload}
-            downloadQueue={downloadQueue}
-            runningSlug={runningSlug}
-            mobileSidebarOpen={mobileSidebarOpen}
-            onCloseMobileSidebar={() => setMobileSidebarOpen(false)}
-            onNavigate={navigate}
-            onStartInstall={startInstall}
-            onUninstall={uninstallGame}
-            onToggleFavorite={toggleFavorite}
-            onLaunchGame={launchGame}
-            onStopGame={stopGame}
-            onClaimAll={handleRequestClaimBundle}
-            onOpenWrapped={() => setWrappedModalOpen(true)}
-          />
+          <Suspense
+            fallback={
+              <div className="flex-1 flex items-center justify-center bg-[#172d24] text-xs uppercase tracking-widest text-[#f4cc66]">
+                Opening Your Stocking...
+              </div>
+            }
+          >
+            <LibraryView
+              allGames={allGames}
+              state={state}
+              route={route}
+              activeDownload={activeDownload}
+              downloadQueue={downloadQueue}
+              runningSlug={runningSlug}
+              mobileSidebarOpen={mobileSidebarOpen}
+              onCloseMobileSidebar={() => setMobileSidebarOpen(false)}
+              onNavigate={navigate}
+              onStartInstall={startInstall}
+              onUninstall={uninstallGame}
+              onToggleFavorite={toggleFavorite}
+              onLaunchGame={launchGame}
+              onStopGame={stopGame}
+              onClaimAll={handleRequestClaimBundle}
+              onOpenWrapped={() => setWrappedModalOpen(true)}
+            />
+          </Suspense>
         )}
       </div>
 
@@ -286,25 +364,35 @@ export const App: React.FC = () => {
 
       {/* Fullscreen In-App Game Overlay */}
       {runningGame && (
-        <GameLaunchOverlay game={runningGame} onExit={stopGame} />
+        <Suspense fallback={null}>
+          <GameLaunchOverlay game={runningGame} onExit={stopGame} />
+        </Suspense>
       )}
 
       {/* Playful Antivirus Gift-Claim Modal */}
-      <GiftAntivirusModal
-        open={bundleModalOpen}
-        totalGames={allGames.length}
-        profileName={state.profileName}
-        onCancel={() => setBundleModalOpen(false)}
-        onCompleteClaim={handleCompleteBundleClaim}
-      />
+      {bundleModalOpen && (
+        <Suspense fallback={null}>
+          <GiftAntivirusModal
+            open={bundleModalOpen}
+            totalGames={allGames.length}
+            profileName={state.profileName}
+            onCancel={() => setBundleModalOpen(false)}
+            onCompleteClaim={handleCompleteBundleClaim}
+          />
+        </Suspense>
+      )}
 
       {/* 2026 Holiday Wrapped Modal */}
-      <HolidayWrappedModal
-        open={wrappedModalOpen}
-        state={state}
-        totalGames={allGames.length}
-        onClose={() => setWrappedModalOpen(false)}
-      />
+      {wrappedModalOpen && (
+        <Suspense fallback={null}>
+          <HolidayWrappedModal
+            open={wrappedModalOpen}
+            state={state}
+            totalGames={allGames.length}
+            onClose={() => setWrappedModalOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Live Cross-Game Achievement Toast (z-[60] floats above GameLaunchOverlay) */}
       <AchievementToast achievement={activeToast} onDismiss={dismissToast} />

@@ -44,7 +44,16 @@ try {
     .evaluate((svg) => svg.outerHTML);
 
   const capsules = slugs
-    .map((slug) => `<img src="${origin}/games/${slug}/main-capsule.png" alt="">`)
+    .map((slug) => {
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(ROOT, 'src/data/games', `${slug}.json`), 'utf8'),
+      );
+      const relPath = (manifest.assets?.mainCapsule || `games/${slug}/main-capsule.webp`).replace(
+        /^\/+/,
+        '',
+      );
+      return `<img src="${origin}/${relPath}" alt="">`;
+    })
     .join('');
 
   await page.setContent(`<!doctype html>
