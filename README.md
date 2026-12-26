@@ -1,4 +1,6 @@
-# Steam Holiday Launcher
+# Steamed Cocoa (Steam Holiday Launcher)
+
+**A holiday parody, not affiliated with Steam or Valve. Nothing here touches a real Steam account.** The notice shown on every page is `parodyRibbon` in `src/data/siteConfig.ts`.
 
 A pure-static **Steam Desktop Client** web replica built as a Christmas gift launcher for custom-coded web games—featuring an extra-festive **Steam Winter Sale** storefront, per-game **Store Pages**, an authentic **Steam Library** with simulated installation and local playtime tracking, and a **repeatable, zero-AI-art onboarding & trailer pipeline**.
 

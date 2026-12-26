@@ -30,7 +30,7 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
   const [stage, setStage] = useState<'scan' | 'unwrap'>('scan');
 
   const confetti = useMemo<ConfettiPiece[]>(() => {
-    const colors = ['#beee11', '#ffd166', '#66c0f4', '#ff5d6c', '#4ce0b3', '#ffffff'];
+    const colors = ['#beee11', '#ffd166', '#f4cc66', '#ff5d6c', '#4ce0b3', '#ffffff'];
     return Array.from({ length: 28 }, (_, i) => {
       const angle = (i / 28) * Math.PI * 2;
       const dist = 90 + ((i * 37) % 120);
@@ -83,7 +83,7 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="gift-av-title"
-        className="relative w-full max-w-lg bg-[#18202c] border border-[#3e5268] rounded-sm shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden text-[#c7d5e0]"
+        className="relative w-full max-w-lg bg-[#162b22] border border-[#366854] rounded-sm shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden text-[#c7d5e0]"
         onClick={(e) => e.stopPropagation()}
       >
         {stage === 'scan' ? (
@@ -118,17 +118,20 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
                   >
                     Overnight Gift Executable Detected — Suspiciously AI-Assisted
                   </h2>
-                  <p className="mt-1 text-xs text-[#9cb4c9]">
+                  <p className="mt-1 text-xs text-[#c3b9a2]">
                     Recipient: <strong className="text-[#ffd166]">{profileName}</strong> ·
                     Payload: {totalGames} Free Holiday Games (`-100%` discount)
                   </p>
                 </div>
               </div>
 
-              <div className="bg-[#10161e] border border-[#263445] rounded-sm p-3.5 font-mono text-[11.5px] space-y-1.5 text-[#a9c2d6]">
-                <div className="flex items-center gap-2 text-[#66c0f4]">
+              <div className="bg-[#0f1d17] border border-[#234336] rounded-sm p-3.5 font-mono text-[11.5px] space-y-1.5 text-[#cdc5b2]">
+                <div className="flex items-center gap-2 text-[#f4cc66]">
                   <Terminal className="w-3.5 h-3.5 shrink-0" />
                   <span>&gt; Checking chores status before raid start...</span>
+                </div>
+                <div className="text-[#beee11] pl-5">
+                  ✓ Your real Steam account: NOT TOUCHED (this is a parody)
                 </div>
                 <div className="text-[#beee11] pl-5">
                   ✓ Chores status: DEFERRED (Official Games Day Verified)
@@ -139,12 +142,12 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
                 <div className="pl-5 text-[#ffd166]">
                   ! Cookie toxicity: 0% (Thank you for not poisoning the cookies this year)
                 </div>
-                <div className="pl-5 text-[#8ea5b8]">
+                <div className="pl-5 text-[#b7ab8f]">
                   ! Origin note: I&apos;ve never heard of these companies, but it is all my fault.
                 </div>
               </div>
 
-              <p className="text-xs text-[#b5c7d8] leading-relaxed">
+              <p className="text-xs text-[#d3cbba] leading-relaxed">
                 Warning: Running this bundle may cause sudden bouts of{' '}
                 <span className="text-[#beee11] font-semibold">Noice!</span>, unscheduled
                 dog-walk BRBs, and conducting official Christmas business.
@@ -154,7 +157,7 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
                 <button
                   type="button"
                   onClick={onCancel}
-                  className="px-4 py-2 rounded-sm text-xs bg-[#26313e] hover:bg-[#324152] text-[#c7d5e0] hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-sm text-xs bg-[#203f33] hover:bg-[#2b5343] text-[#c7d5e0] hover:text-white cursor-pointer"
                 >
                   Wait, Checking With My Partner
                 </button>
@@ -171,7 +174,7 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
           </>
         ) : (
           /* 1.2s Gift Unwrap Shimmer + Confetti Celebration */
-          <div className="relative p-8 sm:p-10 text-center overflow-hidden bg-gradient-to-b from-[#17283b] via-[#1c3329] to-[#162230]">
+          <div className="relative p-8 sm:p-10 text-center overflow-hidden bg-gradient-to-b from-[#16382a] via-[#1c3329] to-[#152e24]">
             <style>{`
               @keyframes giftConfettiBurst {
                 0% { transform: translate(0, 0) rotate(0deg) scale(0.9); opacity: 1; }
@@ -229,7 +232,7 @@ export const GiftAntivirusModal: React.FC<GiftAntivirusModalProps> = ({
                 Now You Can Conduct Business!
               </h3>
               <p className="mt-1 text-xs text-[#c7dff2]">
-                Adding all {totalGames} Holiday Collection titles to {profileName}&apos;s Library...
+                Adding all {totalGames} Holiday Collection titles to {profileName}&apos;s Stocking...
               </p>
             </div>
           </div>

@@ -503,7 +503,7 @@ export const HolidayBannerArt: React.FC<HolidayBannerArtProps> = ({
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm text-sm font-bold steam-btn-play text-white cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                All {totalGames} Gifts Claimed — Go to Library
+                All {totalGames} Gifts Claimed — Go to Stocking
               </button>
             ) : (
               <button

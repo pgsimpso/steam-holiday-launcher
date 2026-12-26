@@ -5,6 +5,7 @@ import { GameLaunchOverlay } from './components/GameLaunchOverlay';
 import { GiftAntivirusModal } from './components/GiftAntivirusModal';
 import { HolidayWrappedModal } from './components/HolidayWrappedModal';
 import { LibraryView } from './components/LibraryView';
+import { ParodyRibbon } from './components/ParodyRibbon';
 import { SteamBottomBar } from './components/SteamBottomBar';
 import { SteamTopBar } from './components/SteamTopBar';
 import { StoreGamePage } from './components/StoreGamePage';
@@ -185,9 +186,11 @@ export const App: React.FC = () => {
   const isLibraryView = route.view === 'library-home' || route.view === 'library-game';
 
   return (
-    <div className="h-screen flex flex-col bg-[#171a21] text-[#c7d5e0] overflow-hidden">
+    <div className="h-screen flex flex-col bg-[#12231c] text-[#c7d5e0] overflow-hidden">
       {/* Gentle Winter Snowfall across Launcher views (paused while in-game) */}
       <WinterSnowfall enabled={state.snowEnabled && !runningGame} />
+
+      <ParodyRibbon />
 
       <SteamTopBar
         route={route}
@@ -241,7 +244,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate({ view: 'store-home' })}
-                  className="text-[#66c0f4] hover:underline ml-1 cursor-pointer"
+                  className="text-[#f4cc66] hover:underline ml-1 cursor-pointer"
                 >
                   Return to Winter Sale
                 </button>
@@ -310,7 +313,7 @@ export const App: React.FC = () => {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-12 right-4 z-50 max-w-sm bg-[#232b36] border border-[#4c6b22] shadow-[0_8px_24px_rgba(0,0,0,0.65)] rounded-sm px-4 py-3 flex items-center gap-2.5 text-xs text-white"
+          className="fixed bottom-12 right-4 z-50 max-w-sm bg-[#1d382d] border border-[#4c6b22] shadow-[0_8px_24px_rgba(0,0,0,0.65)] rounded-sm px-4 py-3 flex items-center gap-2.5 text-xs text-white"
         >
           <CheckCircle2 className="w-4 h-4 text-[#beee11] shrink-0" />
           <span>{toastMessage}</span>
