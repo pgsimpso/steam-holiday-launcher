@@ -23,9 +23,35 @@
     <meta name="twitter:title" content="Merry Christmas! 🎁" />
     <meta name="twitter:description" content="Four free games made for our gaming group. Unwrap the bundle, watch the trailers and jump in. A Steam parody just for fun, so nothing touches your real Steam account." />
     <meta name="twitter:image" content="https://pgsimpso.github.io/steam-holiday-launcher/share-card.jpg" />
+    <style>
+      /* Zero-millisecond pre-JS dark evergreen boot splash (prevents any white flash) */
+      html, body { background: #12231c; margin: 0; height: 100%; }
+      #boot-shell {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 14px;
+        background: radial-gradient(ellipse 80% 65% at 50% 30%, #244738 0%, #142820 52%, #0c1712 100%);
+        color: #dce9e2; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #boot-bar-track {
+        width: 240px; height: 6px; border-radius: 999px; background: #0c1a14;
+        border: 1px solid #2d5646; overflow: hidden;
+      }
+      #boot-bar-fill {
+        width: 28%; height: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #b82030, #f4cc66);
+      }
+    </style>
   </head>
   <body class="bg-[#12231c] text-[#c7d5e0] antialiased selection:bg-[#f4cc66] selection:text-[#12231c]">
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-shell">
+        <img src="./cocoa-favicon.svg" width="44" height="44" alt="" />
+        <div style="font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#f4cc66;">
+          Warming up Steamed Cocoa...
+        </div>
+        <div id="boot-bar-track"><div id="boot-bar-fill"></div></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -198,6 +198,10 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                       hoveredPreview ?? featuredGame.assets.mainCapsule,
                     )}
                     alt={featuredGame.title}
+                    width={1232}
+                    height={706}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-[1.015]"
                   />
                   {claimedSlugs.includes(featuredGame.slug) && (
@@ -222,24 +226,30 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
 
                     {/* 2x2 Hoverable Screenshots (Just like Steam!) */}
                     <div className="grid grid-cols-2 gap-2 mt-3">
-                      {featuredGame.assets.screenshots.slice(0, 4).map((shot, idx) => (
-                        <button
-                          key={shot}
-                          type="button"
-                          onMouseEnter={() => setHoveredPreview(shot)}
-                          onMouseLeave={() => setHoveredPreview(null)}
-                          onClick={() =>
-                            onNavigate({ view: 'store-game', slug: featuredGame.slug })
-                          }
-                          className="aspect-video overflow-hidden bg-[#173127] border border-transparent hover:border-[#f4cc66] opacity-85 hover:opacity-100 transition-all cursor-pointer"
-                        >
-                          <img
-                            src={resolveAssetUrl(shot)}
-                            alt={`${featuredGame.title} screenshot ${idx + 1}`}
-                            className="w-full h-full object-cover"
-                          />
-                        </button>
-                      ))}
+                      {featuredGame.assets.screenshots.slice(0, 4).map((shot, idx) => {
+                        const thumb = featuredGame.assets.screenshotThumbs?.[idx] ?? shot;
+                        return (
+                          <button
+                            key={shot}
+                            type="button"
+                            onMouseEnter={() => setHoveredPreview(shot)}
+                            onMouseLeave={() => setHoveredPreview(null)}
+                            onClick={() =>
+                              onNavigate({ view: 'store-game', slug: featuredGame.slug })
+                            }
+                            className="aspect-video overflow-hidden bg-[#173127] border border-transparent hover:border-[#f4cc66] opacity-85 hover:opacity-100 transition-all cursor-pointer"
+                          >
+                            <img
+                              src={resolveAssetUrl(thumb)}
+                              alt={`${featuredGame.title} screenshot ${idx + 1}`}
+                              width={360}
+                              height={202}
+                              decoding="async"
+                              className="w-full h-full object-cover"
+                            />
+                          </button>
+                        );
+                      })}
                     </div>
 
                     <div className="mt-4">
@@ -365,8 +375,12 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                     className="relative w-28 aspect-[920/430] rounded-[2px] overflow-hidden border border-[#366955] hover:border-[#f4cc66] transition-colors cursor-pointer"
                   >
                     <img
-                      src={resolveAssetUrl(g.assets.header)}
+                      src={resolveAssetUrl(g.assets.smallCapsule || g.assets.header)}
                       alt={g.title}
+                      width={462}
+                      height={174}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     {claimedSlugs.includes(g.slug) && (
@@ -454,6 +468,10 @@ export const WinterSaleStorefront: React.FC<WinterSaleStorefrontProps> = ({
                       <img
                         src={resolveAssetUrl(game.assets.header)}
                         alt={game.title}
+                        width={920}
+                        height={430}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       {isClaimed && (

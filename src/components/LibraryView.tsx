@@ -181,6 +181,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <img
           src={resolveAssetUrl(game.assets.icon)}
           alt=""
+          width={18}
+          height={18}
+          loading="lazy"
+          decoding="async"
           className={`w-4.5 h-4.5 rounded-[2px] object-cover shrink-0 ${
             !isInstalled && !isDownloading ? 'opacity-50 grayscale' : ''
           }`}
@@ -439,6 +443,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                             <img
                               src={resolveAssetUrl(game.assets.header)}
                               alt={game.title}
+                              width={920}
+                              height={430}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
                             />
                             <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-bold uppercase bg-[#ffc83d] text-[#2a1a08] rounded-[2px]">
@@ -482,6 +490,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                           <img
                             src={resolveAssetUrl(game.assets.header)}
                             alt={game.title}
+                            width={920}
+                            height={430}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3 pt-8 flex items-end justify-between">
@@ -536,6 +548,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                             <img
                               src={resolveAssetUrl(game.assets.libraryCapsule)}
                               alt={game.title}
+                              width={600}
+                              height={900}
+                              loading="lazy"
+                              decoding="async"
                               className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                                 !isInstalled ? 'opacity-80' : ''
                               }`}
@@ -1037,6 +1053,9 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                         <div className="grid grid-cols-2 gap-2">
                           {game.assets.screenshots.map((shot, idx) => {
                             const url = resolveAssetUrl(shot);
+                            const thumbUrl = resolveAssetUrl(
+                              game.assets.screenshotThumbs?.[idx] ?? shot,
+                            );
                             return (
                               <button
                                 key={shot}
@@ -1045,8 +1064,12 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                                 className="aspect-video rounded-[2px] overflow-hidden border border-[#2a5242] hover:border-[#f4cc66] cursor-zoom-in"
                               >
                                 <img
-                                  src={url}
+                                  src={thumbUrl}
                                   alt={`${game.title} screenshot ${idx + 1}`}
+                                  width={360}
+                                  height={202}
+                                  loading="lazy"
+                                  decoding="async"
                                   className="w-full h-full object-cover hover:scale-105 transition-transform"
                                 />
                               </button>

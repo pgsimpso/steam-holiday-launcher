@@ -9,6 +9,7 @@ import {
   Pencil,
   RotateCcw,
   Snowflake,
+  Sparkles,
   User,
 } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
@@ -27,6 +28,7 @@ interface SteamTopBarProps {
   totalCount: number;
   snowEnabled: boolean;
   onToggleSnow: () => void;
+  onReplayLoader?: () => void;
   onClaimAll: () => void;
   onResetProgress: () => void;
   onOpenMobileSidebar?: () => void;
@@ -45,6 +47,7 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
   totalCount,
   snowEnabled,
   onToggleSnow,
+  onReplayLoader,
   onClaimAll,
   onResetProgress,
   onOpenMobileSidebar,
@@ -130,6 +133,19 @@ export const SteamTopBar: React.FC<SteamTopBarProps> = ({
                   <Snowflake className="w-3.5 h-3.5 text-[#f4cc66]" />
                   {snowEnabled ? 'Disable Storefront Snow' : 'Enable Storefront Snow'}
                 </button>
+                {onReplayLoader && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpenMenu(null);
+                      onReplayLoader();
+                    }}
+                    className="w-full text-left px-3 py-1.5 hover:bg-[#732630] hover:text-white flex items-center gap-2"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-[#ffd166]" />
+                    Replay Holiday Loader
+                  </button>
+                )}
                 <div className="my-1 border-t border-[#732630]" />
                 <button
                   type="button"

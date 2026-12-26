@@ -13,7 +13,12 @@
   "discountPercent": 100,
   "installSizeMB": 68,
   "accentColor": "#e04836",
-  "genres": ["Action", "Roguelite", "Bullet Heaven", "Survival"],
+  "genres": [
+    "Action",
+    "Roguelite",
+    "Bullet Heaven",
+    "Survival"
+  ],
   "tags": [
     "Bullet Heaven",
     "Dinosaurs",
@@ -150,30 +155,52 @@
     }
   ],
   "controls": [
-    { "input": "W A S D / Mouse Hold", "action": "Move Raptor (Weapons Auto-Fire)" },
-    { "input": "Space / R-Click / A", "action": "Pounce Dash" },
-    { "input": "E / Q / B / X", "action": "Trigger Rampage (Full Rage)" },
-    { "input": "1 - 5 / R", "action": "Pick Level-Up Card / Reroll" },
-    { "input": "Esc / P", "action": "Pause & Damage Breakdown" }
+    {
+      "input": "W A S D / Mouse Hold",
+      "action": "Move Raptor (Weapons Auto-Fire)"
+    },
+    {
+      "input": "Space / R-Click / A",
+      "action": "Pounce Dash"
+    },
+    {
+      "input": "E / Q / B / X",
+      "action": "Trigger Rampage (Full Rage)"
+    },
+    {
+      "input": "1 - 5 / R",
+      "action": "Pick Level-Up Card / Reroll"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause & Damage Breakdown"
+    }
   ],
   "logoPosition": "bottom-left",
   "featuredOrder": 4,
   "assets": {
-    "hero": "games/sickleclaw/hero.png",
-    "logo": "games/sickleclaw/logo.png",
-    "libraryCapsule": "games/sickleclaw/library-capsule.png",
-    "header": "games/sickleclaw/header.png",
-    "mainCapsule": "games/sickleclaw/main-capsule.png",
-    "smallCapsule": "games/sickleclaw/small-capsule.png",
-    "icon": "games/sickleclaw/icon.png",
+    "hero": "games/sickleclaw/hero.webp",
+    "logo": "games/sickleclaw/logo.webp",
+    "libraryCapsule": "games/sickleclaw/library-capsule.webp",
+    "header": "games/sickleclaw/header.webp",
+    "mainCapsule": "games/sickleclaw/main-capsule.webp",
+    "smallCapsule": "games/sickleclaw/small-capsule.webp",
+    "icon": "games/sickleclaw/icon.webp",
     "trailer": "games/sickleclaw/trailer.mp4",
-    "trailerPoster": "games/sickleclaw/trailer-poster.jpg",
+    "trailerPoster": "games/sickleclaw/trailer-poster.webp",
     "screenshots": [
-      "games/sickleclaw/screenshots/01.png",
-      "games/sickleclaw/screenshots/02.png",
-      "games/sickleclaw/screenshots/03.png",
-      "games/sickleclaw/screenshots/04.png",
-      "games/sickleclaw/screenshots/05.png"
+      "games/sickleclaw/screenshots/01.webp",
+      "games/sickleclaw/screenshots/02.webp",
+      "games/sickleclaw/screenshots/03.webp",
+      "games/sickleclaw/screenshots/04.webp",
+      "games/sickleclaw/screenshots/05.webp"
+    ],
+    "screenshotThumbs": [
+      "games/sickleclaw/screenshots/thumbs/01.webp",
+      "games/sickleclaw/screenshots/thumbs/02.webp",
+      "games/sickleclaw/screenshots/thumbs/03.webp",
+      "games/sickleclaw/screenshots/thumbs/04.webp",
+      "games/sickleclaw/screenshots/thumbs/05.webp"
     ]
   }
 }

@@ -22,6 +22,44 @@ function readPngDimensions(filePath) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
+function readWebpDimensions(filePath) {
+  const buf = fs.readFileSync(filePath);
+  if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
+    return null;
+  }
+  const chunk = buf.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') {
+    const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+    const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+    return { width, height };
+  }
+  if (chunk === 'VP8 ') {
+    // Keyframe start code 9d 01 2a at byte offset 23
+    if (buf[23] === 0x9d && buf[24] === 0x01 && buf[25] === 0x2a) {
+      const width = buf.readUInt16LE(26) & 0x3fff;
+      const height = buf.readUInt16LE(28) & 0x3fff;
+      return { width, height };
+    }
+  }
+  if (chunk === 'VP8L') {
+    // Lossless bitstream signature 0x2f at offset 20; 14-bit width-1 and 14-bit height-1
+    if (buf[20] === 0x2f) {
+      const bits = buf.readUInt32LE(21);
+      const width = (bits & 0x3fff) + 1;
+      const height = ((bits >> 14) & 0x3fff) + 1;
+      return { width, height };
+    }
+  }
+  return null;
+}
+
+function readImageDimensions(filePath) {
+  const lower = filePath.toLowerCase();
+  if (lower.endsWith('.png')) return readPngDimensions(filePath);
+  if (lower.endsWith('.webp')) return readWebpDimensions(filePath);
+  return null;
+}
+
 function validateOne(slug) {
   const manifestPath = path.join(ROOT, 'src', 'data', 'games', `${slug}.json`);
   const errors = [];
@@ -70,13 +108,11 @@ function validateOne(slug) {
       errors.push(`Asset file not found: public/${rel}`);
       continue;
     }
-    if (abs.toLowerCase().endsWith('.png')) {
-      const dims = readPngDimensions(abs);
-      if (dims && (dims.width !== expected[0] || dims.height !== expected[1])) {
-        warnings.push(
-          `assets.${key} is ${dims.width}x${dims.height} (standard Steam target: ${expected[0]}x${expected[1]})`,
-        );
-      }
+    const dims = readImageDimensions(abs);
+    if (dims && (dims.width !== expected[0] || dims.height !== expected[1])) {
+      warnings.push(
+        `assets.${key} is ${dims.width}x${dims.height} (standard Steam target: ${expected[0]}x${expected[1]})`,
+      );
     }
   }
 
@@ -94,6 +130,11 @@ function validateOne(slug) {
   for (const s of shots) {
     const abs = path.join(ROOT, 'public', s.replace(/^\/+/, ''));
     if (!fs.existsSync(abs)) errors.push(`Screenshot not found: public/${s}`);
+  }
+
+  for (const t of game.assets?.screenshotThumbs ?? []) {
+    const abs = path.join(ROOT, 'public', t.replace(/^\/+/, ''));
+    if (!fs.existsSync(abs)) errors.push(`Screenshot thumb not found: public/${t}`);
   }
 
   const trailerList =

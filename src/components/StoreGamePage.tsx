@@ -31,7 +31,7 @@ interface StoreGamePageProps {
 
 type MediaItem =
   | { type: 'video'; src: string; poster: string; label: string }
-  | { type: 'image'; src: string; label: string };
+  | { type: 'image'; src: string; thumb: string; label: string };
 
 export const StoreGamePage: React.FC<StoreGamePageProps> = ({
   game,
@@ -64,9 +64,11 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
       });
     }
     game.assets.screenshots.forEach((shot, i) => {
+      const thumb = game.assets.screenshotThumbs?.[i] ?? shot;
       list.push({
         type: 'image',
         src: resolveAssetUrl(shot),
+        thumb: resolveAssetUrl(thumb),
         label: `Screenshot ${i + 1}`,
       });
     });
@@ -199,6 +201,7 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                   <img
                     src={activeMedia.src}
                     alt={`${game.title} — ${activeMedia.label}`}
+                    decoding="async"
                     className="w-full h-full object-contain bg-black"
                   />
                 </button>
@@ -236,8 +239,10 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                         }`}
                       >
                         <img
-                          src={item.type === 'video' ? item.poster : item.src}
+                          src={item.type === 'video' ? item.poster : item.thumb}
                           alt={item.label}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                         {item.type === 'video' && (
@@ -274,6 +279,9 @@ export const StoreGamePage: React.FC<StoreGamePageProps> = ({
                 <img
                   src={resolveAssetUrl(game.assets.header)}
                   alt={game.title}
+                  width={920}
+                  height={430}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
